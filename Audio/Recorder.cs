@@ -23,7 +23,7 @@ namespace KuaiRecorder
         private readonly int _bytesPerSecond;
 
         private WasapiCapture _micCapture;
-        private WasapiLoopbackCapture _loopbackCapture;
+        private WasapiCapture _loopbackCapture;
         private BufferedWaveProvider _micBuffer;
         private BufferedWaveProvider _loopbackBuffer;
         private MixingSampleProvider _mixer;
@@ -48,6 +48,7 @@ namespace KuaiRecorder
         private long _lastFlushBytes;
         private Exception _lastError;
         private readonly object _recordLock = new object();
+        private readonly Stopwatch _recordWatch = new Stopwatch();
 
         public string OutputPath { get; private set; }
         public string WritePath { get; private set; }
@@ -59,11 +60,7 @@ namespace KuaiRecorder
 
         public TimeSpan Elapsed
         {
-            get
-            {
-                long bytes = Interlocked.Read(ref _writtenBytes);
-                return TimeSpan.FromSeconds(bytes / (double)_bytesPerSecond);
-            }
+            get { return _recordWatch.Elapsed; }
         }
 
         /// <summary>波形用的峰值电平（0..1），来自启用录制的那几路混音。</summary>
@@ -171,14 +168,8 @@ namespace KuaiRecorder
             WaveFileWriter writer = new WaveFileWriter(
                 writePath, new WaveFormat(_sampleRate, _wavBitDepth, _channels));
 
-            if (_micBuffer != null)
-            {
-                _micBuffer.ClearBuffer();
-            }
-            if (_loopbackBuffer != null)
-            {
-                _loopbackBuffer.ClearBuffer();
-            }
+            // 不清空采集缓冲：保留按下录制前已经在缓冲里的少量音频作为 pre-roll，
+            // 否则一开头会有几百毫秒的空白。
             OutputPath = outputPath;
             WritePath = writePath;
             _lastError = null;
@@ -188,6 +179,8 @@ namespace KuaiRecorder
             {
                 _paused = false;
                 _writer = writer;
+                _recordWatch.Reset();
+                _recordWatch.Start();
                 _recording = true;
             }
         }
@@ -197,6 +190,7 @@ namespace KuaiRecorder
         {
             lock (_recordLock)
             {
+                _recordWatch.Stop();
                 _recording = false;
                 _paused = false;
                 WaveFileWriter writer = _writer;
@@ -244,12 +238,20 @@ namespace KuaiRecorder
             if (_recording)
             {
                 _paused = true;
+                _recordWatch.Stop();
             }
         }
 
         public void Resume()
         {
-            _paused = false;
+            if (_recording)
+            {
+                _paused = false;
+                if (!_recordWatch.IsRunning)
+                {
+                    _recordWatch.Start();
+                }
+            }
         }
 
         /// <summary>放弃当前这段录音：结束并删除已写入的文件。</summary>
@@ -343,66 +345,133 @@ namespace KuaiRecorder
 
         private void TryStartMic()
         {
+            // 先尝试 event sync + 20ms 小缓冲（低延迟）；
+            // 某些驱动不支持时退回 NAudio 默认参数。
+            if (TryStartMicCore(true, 20))
+            {
+                return;
+            }
+            TryStartMicCore(false, 100);
+        }
+
+        private bool TryStartMicCore(bool useEventSync, int bufferMilliseconds)
+        {
+            WasapiCapture capture = null;
             try
             {
                 MMDevice micDevice = AudioDevices.ResolveInput(_settings.InputDeviceId, _settings.InputDeviceName);
-                _micCapture = new WasapiCapture(micDevice);
-                _micBuffer = new BufferedWaveProvider(AudioFormatHelper.Normalize(_micCapture.WaveFormat));
-                _micBuffer.BufferDuration = TimeSpan.FromSeconds(10);
-                _micBuffer.DiscardOnBufferOverflow = true;
-                _micBuffer.ReadFully = true;
-                _micCapture.DataAvailable += OnMicDataAvailable;
+                capture = new WasapiCapture(micDevice, useEventSync, bufferMilliseconds);
+                BufferedWaveProvider buffer = new BufferedWaveProvider(AudioFormatHelper.Normalize(capture.WaveFormat));
+                buffer.BufferDuration = TimeSpan.FromSeconds(10);
+                buffer.DiscardOnBufferOverflow = true;
+                buffer.ReadFully = true;
+                capture.DataAvailable += OnMicDataAvailable;
+                _micBuffer = buffer;
 
-                _micMeter = new MeteringSampleProvider(BuildMicChain(_micBuffer));
-                _micGate = new GainSampleProvider(_micMeter, _settings.RecordMicrophone ? 1f : 0f);
-                _mixer.AddMixerInput(_micGate);
+                MeteringSampleProvider meter = new MeteringSampleProvider(BuildMicChain(buffer));
+                GainSampleProvider gate = new GainSampleProvider(meter, _settings.RecordMicrophone ? 1f : 0f);
+                capture.StartRecording();
 
-                try
-                {
-                    _micCapture.StartRecording();
-                    _micAvailable = true;
-                }
-                catch
-                {
-                    _micAvailable = false;
-                }
+                _micCapture = capture;
+                _micMeter = meter;
+                _micGate = gate;
+                _mixer.AddMixerInput(gate);
+                _micAvailable = true;
+                return true;
             }
             catch
             {
+                if (capture != null)
+                {
+                    try
+                    {
+                        capture.DataAvailable -= OnMicDataAvailable;
+                        capture.Dispose();
+                    }
+                    catch
+                    {
+                    }
+                }
+                _micBuffer = null;
+                _micMeter = null;
+                _micGate = null;
+                _micGain = null;
+                if (_noise != null)
+                {
+                    try
+                    {
+                        _noise.Dispose();
+                    }
+                    catch
+                    {
+                    }
+                    _noise = null;
+                }
                 _micAvailable = false;
+                return false;
             }
         }
 
         private void TryStartLoopback()
         {
+            if (TryStartLoopbackCore(true, 20))
+            {
+                return;
+            }
+            TryStartLoopbackCore(false, 100);
+        }
+
+        private bool TryStartLoopbackCore(bool useEventSync, int bufferMilliseconds)
+        {
+            WasapiCapture capture = null;
             try
             {
                 MMDevice outputDevice = AudioDevices.ResolveOutput(
                     _settings.LoopbackDeviceId, _settings.LoopbackDeviceName);
-                _loopbackCapture = new WasapiLoopbackCapture(outputDevice);
-                _loopbackBuffer = new BufferedWaveProvider(AudioFormatHelper.Normalize(_loopbackCapture.WaveFormat));
-                _loopbackBuffer.BufferDuration = TimeSpan.FromSeconds(10);
-                _loopbackBuffer.DiscardOnBufferOverflow = true;
-                _loopbackBuffer.ReadFully = true;
-                _loopbackCapture.DataAvailable += OnLoopbackDataAvailable;
-
-                _sysMeter = new MeteringSampleProvider(BuildSysChain(_loopbackBuffer));
-                _sysGate = new GainSampleProvider(_sysMeter, _settings.RecordSystemAudio ? 1f : 0f);
-                _mixer.AddMixerInput(_sysGate);
-
-                try
+                if (useEventSync)
                 {
-                    _loopbackCapture.StartRecording();
-                    _sysAvailable = true;
+                    capture = new LowLatencyLoopbackCapture(outputDevice, true, bufferMilliseconds);
                 }
-                catch
+                else
                 {
-                    _sysAvailable = false;
+                    capture = new LowLatencyLoopbackCapture(outputDevice, false, bufferMilliseconds);
                 }
+                BufferedWaveProvider buffer = new BufferedWaveProvider(AudioFormatHelper.Normalize(capture.WaveFormat));
+                buffer.BufferDuration = TimeSpan.FromSeconds(10);
+                buffer.DiscardOnBufferOverflow = true;
+                buffer.ReadFully = true;
+                capture.DataAvailable += OnLoopbackDataAvailable;
+                _loopbackBuffer = buffer;
+
+                MeteringSampleProvider meter = new MeteringSampleProvider(BuildSysChain(buffer));
+                GainSampleProvider gate = new GainSampleProvider(meter, _settings.RecordSystemAudio ? 1f : 0f);
+                capture.StartRecording();
+
+                _loopbackCapture = capture;
+                _sysMeter = meter;
+                _sysGate = gate;
+                _mixer.AddMixerInput(gate);
+                _sysAvailable = true;
+                return true;
             }
             catch
             {
+                if (capture != null)
+                {
+                    try
+                    {
+                        capture.DataAvailable -= OnLoopbackDataAvailable;
+                        capture.Dispose();
+                    }
+                    catch
+                    {
+                    }
+                }
+                _loopbackBuffer = null;
+                _sysMeter = null;
+                _sysGate = null;
                 _sysAvailable = false;
+                return false;
             }
         }
 

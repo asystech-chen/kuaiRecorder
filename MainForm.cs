@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Threading.Tasks;
@@ -32,6 +33,7 @@ namespace KuaiRecorder
         private bool _updatingTrack;
 
         private ComboBox _deviceCombo;
+        private IconButton _openFolderButton;
         private IconButton _settingsButton;
         private Panel _wavePanel;
         private WaveformView _wave;
@@ -55,6 +57,7 @@ namespace KuaiRecorder
         private TrackBar _trackBar;
         private Label _playTimeLabel;
         private Timer _uiTimer;
+        private Timer _fastTimer;
         private ToolTip _toolTip;
 
         public MainForm()
@@ -90,6 +93,11 @@ namespace KuaiRecorder
             _uiTimer.Tick += OnUiTick;
             _uiTimer.Start();
 
+            _fastTimer = new Timer();
+            _fastTimer.Interval = 10;
+            _fastTimer.Tick += OnFastTick;
+            _fastTimer.Start();
+
             StartPreviewSession();
             UpdateMeterStates();
             ApplyState();
@@ -120,9 +128,18 @@ namespace KuaiRecorder
             _deviceCombo.IntegralHeight = false;
             _deviceCombo.DropDownHeight = 240;
             _deviceCombo.Location = new Point(56, 14);
-            _deviceCombo.Size = new Size(332, 25);
+            _deviceCombo.Size = new Size(290, 25);
             _deviceCombo.SelectedIndexChanged += OnDeviceChanged;
             Controls.Add(_deviceCombo);
+
+            _openFolderButton = new IconButton();
+            _openFolderButton.Kind = IconKind.Folder;
+            _openFolderButton.IconSize = 20;
+            _openFolderButton.Location = new Point(352, 11);
+            _openFolderButton.Size = new Size(40, 30);
+            _openFolderButton.Click += OnOpenFolderClick;
+            Controls.Add(_openFolderButton);
+            _toolTip.SetToolTip(_openFolderButton, "打开录音保存目录");
 
             _settingsButton = new IconButton();
             _settingsButton.Kind = IconKind.Settings;
@@ -187,7 +204,7 @@ namespace KuaiRecorder
             _timerLabel.TextAlign = ContentAlignment.MiddleCenter;
             _timerLabel.Font = new Font("Microsoft YaHei UI", 20F, FontStyle.Regular);
             _timerLabel.ForeColor = SystemColors.ControlText;
-            _timerLabel.Text = "00:00:00";
+            _timerLabel.Text = "00:00:00.000";
             Controls.Add(_timerLabel);
 
             _recordButton = new IconButton();
@@ -585,6 +602,36 @@ namespace KuaiRecorder
             }
         }
 
+        private void OnFastTick(object sender, EventArgs e)
+        {
+            if (_state == RecState.Recording || _state == RecState.Paused)
+            {
+                Recorder rec = _recorder;
+                if (rec != null)
+                {
+                    _timerLabel.Text = FormatTimer(rec.Elapsed);
+                }
+            }
+        }
+
+        private void OnOpenFolderClick(object sender, EventArgs e)
+        {
+            try
+            {
+                string directory = _settings.OutputDirectory;
+                if (!Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+                Process.Start("explorer.exe", "\"" + directory + "\"");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "快录",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         private void OnUiTick(object sender, EventArgs e)
         {
             bool recording = _state == RecState.Recording;
@@ -758,7 +805,7 @@ namespace KuaiRecorder
                 rec.BeginRecording();
                 _state = RecState.Recording;
                 _wave.Clear();
-                _timerLabel.Text = "00:00:00";
+                _timerLabel.Text = "00:00:00.000";
                 ApplyState();
                 if (!string.IsNullOrEmpty(rec.LastWarning))
                 {
@@ -843,6 +890,7 @@ namespace KuaiRecorder
             {
                 recError = ex;
             }
+            _timerLabel.Text = FormatTimer(rec.Elapsed);
 
             if (!needsConversion)
             {
@@ -1129,6 +1177,10 @@ namespace KuaiRecorder
             {
                 _uiTimer.Stop();
             }
+            if (_fastTimer != null)
+            {
+                _fastTimer.Stop();
+            }
             if (_playback != null)
             {
                 try
@@ -1156,7 +1208,8 @@ namespace KuaiRecorder
         private static string FormatTimer(TimeSpan t)
         {
             int hours = (int)t.TotalHours;
-            return string.Format("{0:00}:{1:00}:{2:00}", hours, t.Minutes, t.Seconds);
+            return string.Format("{0:00}:{1:00}:{2:00}.{3:000}",
+                hours, t.Minutes, t.Seconds, t.Milliseconds);
         }
 
         private static string FormatShort(TimeSpan t)

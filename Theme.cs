@@ -51,7 +51,8 @@ namespace KuaiRecorder
         Pause,
         Play,
         Rerecord,
-        Settings
+        Settings,
+        Folder
     }
 
     internal enum ButtonStyle
@@ -136,6 +137,28 @@ namespace KuaiRecorder
                             new PointF(baseX + px * s * 0.13f, baseY + py * s * 0.13f),
                             new PointF(baseX - px * s * 0.13f, baseY - py * s * 0.13f)
                         });
+                        break;
+
+                    case IconKind.Folder:
+                        float fx = r.X + s * 0.14f;
+                        float fy = r.Y + s * 0.22f;
+                        float fw = s * 0.72f;
+                        float fh = s * 0.56f;
+                        using (GraphicsPath folder = new GraphicsPath())
+                        {
+                            folder.AddLines(new[]
+                            {
+                                new PointF(fx, fy + s * 0.10f),
+                                new PointF(fx + s * 0.04f, fy),
+                                new PointF(fx + fw * 0.40f, fy),
+                                new PointF(fx + fw * 0.40f + s * 0.06f, fy + s * 0.10f),
+                                new PointF(fx + fw, fy + s * 0.10f),
+                                new PointF(fx + fw, fy + fh),
+                                new PointF(fx, fy + fh)
+                            });
+                            folder.CloseFigure();
+                            g.FillPath(brush, folder);
+                        }
                         break;
 
                     case IconKind.Settings:
