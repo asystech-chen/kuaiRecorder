@@ -1,5 +1,12 @@
+# 构建产物（绝不入库）
 bin/
 obj/
 build/
-*.user
 *.zip
+*.exe
+*.pdb
+*.dll
+!lib/speexdsp.dll
+
+# 编辑器
+*.user
