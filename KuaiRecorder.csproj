@@ -19,6 +19,7 @@
     <Product>快录 KuaiRecorder</Product>
     <Description>轻量录音工具</Description>
     <AssemblyTitle>快录</AssemblyTitle>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
     <Copyright>© 2026 ASYS科技</Copyright>
   </PropertyGroup>
 
@@ -34,6 +35,10 @@
 
   <ItemGroup>
     <None Include="lib\speexdsp.dll" CopyToOutputDirectory="PreserveNewest" Link="speexdsp.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets\app.ico" LogicalName="KuaiRecorder.app.ico" />
   </ItemGroup>
 
 </Project>

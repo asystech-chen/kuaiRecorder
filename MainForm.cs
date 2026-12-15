@@ -66,6 +66,11 @@ namespace KuaiRecorder
             Text = "快录";
             Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
             BackColor = SystemColors.Control;
+            Icon appIcon = AppIcon.Get();
+            if (appIcon != null)
+            {
+                Icon = appIcon;
+            }
             ClientSize = new Size(DesignWidth, DesignHeight);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
