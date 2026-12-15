@@ -1,0 +1,33 @@
+using System;
+using System.Windows.Forms;
+
+namespace KuaiRecorder
+{
+    internal static class Program
+    {
+        [STAThread]
+        private static void Main(string[] args)
+        {
+            DpiHelper.Enable();
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += delegate(object sender, System.Threading.ThreadExceptionEventArgs e)
+            {
+                ShowFatal(e.Exception);
+            };
+            AppDomain.CurrentDomain.UnhandledException += delegate(object sender, UnhandledExceptionEventArgs e)
+            {
+                Exception error = e.ExceptionObject as Exception;
+                ShowFatal(error ?? new Exception("未知错误"));
+            };
+            Application.Run(new MainForm());
+        }
+
+        private static void ShowFatal(Exception error)
+        {
+            MessageBox.Show("程序出现异常：\r\n" + error.Message, "快录",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}
