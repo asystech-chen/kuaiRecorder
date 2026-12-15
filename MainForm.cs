@@ -42,10 +42,10 @@ namespace KuaiRecorder
         private Panel _playPanel;
         private Panel _meterPanel;
         private Label _micLabel;
-        private ProgressBar _micMeter;
+        private MeterBar _micMeter;
         private Label _micDbLabel;
         private Label _sysLabel;
-        private ProgressBar _sysMeter;
+        private MeterBar _sysMeter;
         private Label _sysDbLabel;
         private Label _volumeLabel;
         private TrackBar _volumeBar;
@@ -304,14 +304,9 @@ namespace KuaiRecorder
             _playPanel.Controls.Add(_playTimeLabel);
         }
 
-        private static ProgressBar MakeMeterBar()
+        private static MeterBar MakeMeterBar()
         {
-            ProgressBar bar = new ProgressBar();
-            bar.Style = ProgressBarStyle.Continuous;
-            bar.Minimum = 0;
-            bar.Maximum = 600;
-            bar.Value = 0;
-            bar.AutoSize = false;
+            MeterBar bar = new MeterBar();
             bar.BackColor = SystemColors.Window;
             return bar;
         }
@@ -395,11 +390,11 @@ namespace KuaiRecorder
             bool micOn = _settings.RecordMicrophone;
             bool sysOn = _settings.RecordSystemAudio;
             _micLabel.ForeColor = micOn ? SystemColors.ControlText : SystemColors.GrayText;
-            _micMeter.Enabled = micOn;
-            _micDbLabel.ForeColor = SystemColors.GrayText;
+            _micDbLabel.ForeColor = micOn ? SystemColors.ControlText : SystemColors.GrayText;
+            _micMeter.Dimmed = !micOn;
             _sysLabel.ForeColor = sysOn ? SystemColors.ControlText : SystemColors.GrayText;
-            _sysMeter.Enabled = sysOn;
-            _sysDbLabel.ForeColor = SystemColors.GrayText;
+            _sysDbLabel.ForeColor = sysOn ? SystemColors.ControlText : SystemColors.GrayText;
+            _sysMeter.Dimmed = !sysOn;
         }
 
         private void LoadDevices()
