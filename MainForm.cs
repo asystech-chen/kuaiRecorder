@@ -66,7 +66,7 @@ namespace AsysMic
 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            Text = "asysmic";
+            Text = "ASYSmic";
             Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
             BackColor = SystemColors.Control;
             Icon appIcon = AppIcon.Get();
@@ -628,7 +628,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "asysmic",
+                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -796,7 +796,7 @@ namespace AsysMic
             Recorder rec = _recorder;
             if (rec == null)
             {
-                MessageBox.Show(this, "无法开始录音：\r\n音频设备初始化失败。", "asysmic",
+                MessageBox.Show(this, "无法开始录音：\r\n音频设备初始化失败。", "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -810,7 +810,7 @@ namespace AsysMic
                 ApplyState();
                 if (!string.IsNullOrEmpty(rec.LastWarning))
                 {
-                    MessageBox.Show(this, rec.LastWarning, "asysmic",
+                    MessageBox.Show(this, rec.LastWarning, "ASYSmic",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
@@ -818,7 +818,7 @@ namespace AsysMic
             {
                 _state = RecState.Idle;
                 ApplyState();
-                MessageBox.Show(this, "无法开始录音：\r\n" + ex.Message, "asysmic",
+                MessageBox.Show(this, "无法开始录音：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -851,7 +851,7 @@ namespace AsysMic
             }
             DialogResult answer = MessageBox.Show(this,
                 "放弃当前这段录音并重新录制？\r\n已录制的内容将被删除。",
-                "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.None,
+                "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.None,
                 MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes)
             {
@@ -903,7 +903,7 @@ namespace AsysMic
                 ApplyState();
                 if (recError != null)
                 {
-                    MessageBox.Show(this, "录音过程中出现错误：\r\n" + recError.Message, "asysmic",
+                    MessageBox.Show(this, "录音过程中出现错误：\r\n" + recError.Message, "ASYSmic",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 return;
@@ -960,7 +960,7 @@ namespace AsysMic
                 MessageBox.Show(this,
                     "转码失败，已保留 WAV 文件：\r\n" + fallback + "\r\n\r\n" +
                     (convertError != null ? convertError.Message : "未知错误"),
-                    "asysmic", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    "ASYSmic", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             _state = RecState.Idle;
             ApplyState();
@@ -1006,7 +1006,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法播放录音：\r\n" + ex.Message, "asysmic",
+                MessageBox.Show(this, "无法播放录音：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             UpdatePlaybackUi();
@@ -1105,7 +1105,7 @@ namespace AsysMic
             DialogResult answer = MessageBox.Show(this,
                 "当前系统没有可用的音频编码器（未找到 FFmpeg，Windows 自带的 Media Foundation 也不可用）。\r\n\r\n" +
                 "是否现在下载 FFmpeg（约 60MB）？也可在设置页手动指定 ffmpeg.exe 路径。",
-                "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer == DialogResult.Yes)
             {
                 OnSettingsClick(this, EventArgs.Empty);
@@ -1144,7 +1144,7 @@ namespace AsysMic
             if (_state == RecState.Saving)
             {
                 e.Cancel = true;
-                MessageBox.Show(this, "正在保存录音，请稍候。", "asysmic",
+                MessageBox.Show(this, "正在保存录音，请稍候。", "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -1153,7 +1153,7 @@ namespace AsysMic
             {
                 DialogResult answer = MessageBox.Show(this,
                     "正在录音，退出前将结束并保存当前录音。\r\n确定退出吗？",
-                    "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                    "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                     MessageBoxDefaultButton.Button2);
                 if (answer != DialogResult.Yes)
                 {

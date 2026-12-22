@@ -2,7 +2,7 @@ Unicode true
 
 !include "MUI2.nsh"
 
-!define APPNAME "asysmic"
+!define APPNAME "ASYSmic"
 !define APPVER "0.1.0"
 !define PUBLISHER "ASYS科技"
 
@@ -11,7 +11,7 @@ OutFile "dist/asysmic-${APPVER}-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\asysmic"
 InstallDirRegKey HKCU "Software\asysmic" "InstallDir"
 RequestExecutionLevel user
-BrandingText "asysmic ${APPVER}"
+BrandingText "ASYSmic ${APPVER}"
 
 !define MUI_ICON "assets\app.ico"
 !define MUI_UNICON "assets\app.ico"
@@ -21,7 +21,7 @@ BrandingText "asysmic ${APPVER}"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\AsysMic.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "运行 asysmic"
+!define MUI_FINISHPAGE_RUN_TEXT "运行 ASYSmic"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -36,7 +36,7 @@ Section "主程序（必需）" SEC_MAIN
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
   WriteRegStr HKCU "Software\asysmic" "InstallDir" "$INSTDIR"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "DisplayName" "asysmic"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "DisplayName" "ASYSmic"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "DisplayVersion" "${APPVER}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "Publisher" "${PUBLISHER}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "InstallLocation" "$INSTDIR"
@@ -45,21 +45,21 @@ Section "主程序（必需）" SEC_MAIN
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "NoModify" 1
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic" "NoRepair" 1
 
-  CreateDirectory "$SMPROGRAMS\asysmic"
-  CreateShortCut "$SMPROGRAMS\asysmic\asysmic.lnk" "$INSTDIR\AsysMic.exe"
-  CreateShortCut "$SMPROGRAMS\asysmic\卸载 asysmic.lnk" "$INSTDIR\uninstall.exe"
+  CreateDirectory "$SMPROGRAMS\ASYSmic"
+  CreateShortCut "$SMPROGRAMS\ASYSmic\ASYSmic.lnk" "$INSTDIR\AsysMic.exe"
+  CreateShortCut "$SMPROGRAMS\ASYSmic\卸载 ASYSmic.lnk" "$INSTDIR\uninstall.exe"
 SectionEnd
 
 Section "桌面快捷方式" SEC_DESKTOP
-  CreateShortCut "$DESKTOP\asysmic.lnk" "$INSTDIR\AsysMic.exe"
+  CreateShortCut "$DESKTOP\ASYSmic.lnk" "$INSTDIR\AsysMic.exe"
 SectionEnd
 
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$DESKTOP\asysmic.lnk"
-  Delete "$SMPROGRAMS\asysmic\asysmic.lnk"
-  Delete "$SMPROGRAMS\asysmic\卸载 asysmic.lnk"
-  RMDir "$SMPROGRAMS\asysmic"
+  Delete "$DESKTOP\ASYSmic.lnk"
+  Delete "$SMPROGRAMS\ASYSmic\ASYSmic.lnk"
+  Delete "$SMPROGRAMS\ASYSmic\卸载 ASYSmic.lnk"
+  RMDir "$SMPROGRAMS\ASYSmic"
   RMDir /r "$INSTDIR"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\asysmic"
   DeleteRegKey HKCU "Software\asysmic"

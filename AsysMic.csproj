@@ -16,9 +16,9 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Version>0.1.0</Version>
     <Company>ASYS科技</Company>
-    <Product>asysmic</Product>
+    <Product>ASYSmic</Product>
     <Description>轻量录音工具</Description>
-    <AssemblyTitle>asysmic</AssemblyTitle>
+    <AssemblyTitle>ASYSmic</AssemblyTitle>
     <ApplicationIcon>assets\app.ico</ApplicationIcon>
     <Copyright>© 2026 ASYS科技</Copyright>
   </PropertyGroup>

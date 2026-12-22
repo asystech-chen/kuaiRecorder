@@ -26,7 +26,7 @@ namespace AsysMic
 
         private static void ShowFatal(Exception error)
         {
-            MessageBox.Show("程序出现异常：\r\n" + error.Message, "asysmic",
+            MessageBox.Show("程序出现异常：\r\n" + error.Message, "ASYSmic",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

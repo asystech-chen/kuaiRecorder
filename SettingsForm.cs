@@ -444,13 +444,13 @@ namespace AsysMic
                 string installed = await FfmpegDownloader.DownloadBestAsync(progress, CancellationToken.None);
                 _ffmpegBox.Text = installed;
                 UpdateFfmpegStatus();
-                MessageBox.Show(this, "FFmpeg 下载完成：\r\n" + installed, "asysmic",
+                MessageBox.Show(this, "FFmpeg 下载完成：\r\n" + installed, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 _ffmpegStatus.Text = "下载失败";
-                MessageBox.Show(this, "FFmpeg 下载失败：\r\n" + ex.Message, "asysmic",
+                MessageBox.Show(this, "FFmpeg 下载失败：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
