@@ -31,6 +31,8 @@ namespace AsysMic
         public int Channels = 2;
         public int BitDepth = 16;
         public int BitRateKbps = 192;
+        public string FfmpegPath = "";
+        public bool FfmpegPromptDismissed = false;
         public string LastRecording = "";
 
         public static string SettingsDirectory
@@ -108,6 +110,8 @@ namespace AsysMic
                         case "channels": s.Channels = ParseInt(value, 2); break;
                         case "bit_depth": s.BitDepth = ParseInt(value, 16); break;
                         case "bit_rate_kbps": s.BitRateKbps = ParseInt(value, 192); break;
+                        case "ffmpeg_path": s.FfmpegPath = value; break;
+                        case "ffmpeg_prompt_dismissed": s.FfmpegPromptDismissed = ParseBool(value); break;
                         case "last_recording": s.LastRecording = value; break;
                     }
                 }
@@ -142,6 +146,8 @@ namespace AsysMic
             Append(sb, "channels", Channels.ToString());
             Append(sb, "bit_depth", BitDepth.ToString());
             Append(sb, "bit_rate_kbps", BitRateKbps.ToString());
+            Append(sb, "ffmpeg_path", FfmpegPath);
+            Append(sb, "ffmpeg_prompt_dismissed", FfmpegPromptDismissed ? "1" : "0");
             Append(sb, "last_recording", LastRecording);
 
             string tmp = SettingsPath + ".tmp";

@@ -1,5 +1,6 @@
 # 构建产物（绝不入库）
 bin/
+dist/
 obj/
 build/
 *.zip

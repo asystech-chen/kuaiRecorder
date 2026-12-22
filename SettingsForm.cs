@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace AsysMic
@@ -23,13 +25,17 @@ namespace AsysMic
         private const int ControlX = 138;
         private const int ControlW = 320;
         private const int DesignWidth = 560;
-        private const int DesignHeight = 588;
+        private const int DesignHeight = 660;
 
         private readonly AppSettings _source;
         private List<DeviceChoice> _inputs = new List<DeviceChoice>();
         private List<DeviceChoice> _outputs = new List<DeviceChoice>();
         private bool _initializing;
+        private bool _downloading;
         private int _y = 20;
+        private TextBox _ffmpegBox;
+        private Button _ffmpegDownloadButton;
+        private Label _ffmpegStatus;
 
         private ComboBox _inputCombo;
         private CheckBox _micCheck;
@@ -187,24 +193,57 @@ namespace AsysMic
             hint.Size = new Size(514, 40);
             hint.ForeColor = SystemColors.GrayText;
             hint.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
-            hint.Text = "WAV 为无损 PCM；M4A / MP3 在停止录音后用 Windows 自带的编码器转换。\r\n" +
-                        "设置保存在 %APPDATA%\\AsysMic\\settings.ini。";
+            hint.Text = "WAV 为无损 PCM；M4A / MP3 在停止录音后转换：优先用 FFmpeg，\r\n" +
+                        "未配置时用 Windows 自带的 Media Foundation 编码器。";
             Controls.Add(hint);
 
+            // FFmpeg 路径（可选）
+            Label ffmpegLabel = new Label();
+            ffmpegLabel.Text = "FFmpeg";
+            ffmpegLabel.AutoSize = true;
+            ffmpegLabel.Location = new Point(LabelX, 512);
+            Controls.Add(ffmpegLabel);
+
+            _ffmpegBox = new TextBox();
+            _ffmpegBox.Location = new Point(ControlX, 509);
+            _ffmpegBox.Size = new Size(190, 26);
+            Controls.Add(_ffmpegBox);
+
+            Button ffmpegPick = MakeButton("浏览…");
+            ffmpegPick.Location = new Point(ControlX + 196, 507);
+            ffmpegPick.Size = new Size(72, 30);
+            ffmpegPick.Click += OnFfmpegBrowseClick;
+            Controls.Add(ffmpegPick);
+
+            _ffmpegDownloadButton = MakeButton("下载 FFmpeg");
+            _ffmpegDownloadButton.Location = new Point(ControlX + 272, 507);
+            _ffmpegDownloadButton.Size = new Size(104, 30);
+            _ffmpegDownloadButton.Click += async delegate { await DownloadFfmpegAsync(); };
+            Controls.Add(_ffmpegDownloadButton);
+
+            _ffmpegStatus = new Label();
+            _ffmpegStatus.AutoSize = false;
+            _ffmpegStatus.Location = new Point(ControlX, 544);
+            _ffmpegStatus.Size = new Size(480, 34);
+            _ffmpegStatus.ForeColor = SystemColors.GrayText;
+            _ffmpegStatus.AutoEllipsis = true;
+            _ffmpegStatus.Text = "未指定时自动查找程序目录和 PATH。";
+            Controls.Add(_ffmpegStatus);
+
             _resetButton = MakeButton("恢复出厂设置");
-            _resetButton.Location = new Point(LabelX, 532);
+            _resetButton.Location = new Point(LabelX, 604);
             _resetButton.Size = new Size(128, 32);
             _resetButton.Click += OnResetClick;
             Controls.Add(_resetButton);
 
             _cancelButton = MakeButton("取消");
-            _cancelButton.Location = new Point(348, 532);
+            _cancelButton.Location = new Point(348, 604);
             _cancelButton.Size = new Size(86, 32);
             _cancelButton.Click += OnCancelClick;
             Controls.Add(_cancelButton);
 
             _saveButton = MakeButton("保存");
-            _saveButton.Location = new Point(442, 532);
+            _saveButton.Location = new Point(442, 604);
             _saveButton.Size = new Size(92, 32);
             _saveButton.Click += OnSaveClick;
             Controls.Add(_saveButton);
@@ -239,6 +278,8 @@ namespace AsysMic
                 SelectByValue(_channelsCombo, _source.Channels.ToString());
                 SelectByValue(_bitDepthCombo, _source.BitDepth.ToString());
                 SelectByValue(_bitRateCombo, _source.BitRateKbps.ToString());
+                _ffmpegBox.Text = _source.FfmpegPath;
+                UpdateFfmpegStatus();
             }
             finally
             {
@@ -316,12 +357,108 @@ namespace AsysMic
                 SelectByValue(_channelsCombo, defaults.Channels.ToString());
                 SelectByValue(_bitDepthCombo, defaults.BitDepth.ToString());
                 SelectByValue(_bitRateCombo, defaults.BitRateKbps.ToString());
+                _ffmpegBox.Text = "";
+                UpdateFfmpegStatus();
             }
             finally
             {
                 _initializing = false;
             }
             UpdateEnabledStates();
+        }
+
+        private void OnFfmpegBrowseClick(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Filter = "ffmpeg.exe|ffmpeg.exe|所有文件|*.*";
+                dialog.Title = "选择 ffmpeg.exe";
+                string current = _ffmpegBox.Text.Trim();
+                if (current.Length > 0 && File.Exists(current))
+                {
+                    dialog.FileName = current;
+                }
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    _ffmpegBox.Text = dialog.FileName;
+                    UpdateFfmpegStatus();
+                }
+            }
+        }
+
+        private void UpdateFfmpegStatus()
+        {
+            string ffmpeg = FfmpegLocator.Find(_ffmpegBox.Text.Trim());
+            if (ffmpeg != null)
+            {
+                _ffmpegStatus.Text = "已找到：" + ffmpeg;
+            }
+            else if (EncoderProbe.HasMediaFoundation())
+            {
+                _ffmpegStatus.Text = "未找到 ffmpeg.exe；将使用 Windows 自带的 Media Foundation（Windows N 版需下载 FFmpeg）。";
+            }
+            else
+            {
+                _ffmpegStatus.Text = "未找到 ffmpeg.exe，且系统 Media Foundation 不可用，M4A/MP3 将无法转码。";
+            }
+        }
+
+        private async Task DownloadFfmpegAsync()
+        {
+            if (_downloading)
+            {
+                return;
+            }
+            DialogResult confirm = MessageBox.Show(this,
+                "将从网络下载 FFmpeg（LGPL，约 60MB）并解压到：\r\n" +
+                FfmpegDownloader.InstallDirectory +
+                "\r\n\r\n是否继续？",
+                "下载 FFmpeg", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            _downloading = true;
+            _ffmpegDownloadButton.Enabled = false;
+            _ffmpegDownloadButton.Text = "下载中…";
+            _ffmpegStatus.Text = "正在连接下载源…";
+            try
+            {
+                Progress<DownloadProgressInfo> progress = new Progress<DownloadProgressInfo>(
+                    delegate(DownloadProgressInfo info)
+                    {
+                        if (_downloading)
+                        {
+                            int percent = info.Total > 0
+                                ? (int)Math.Max(0, Math.Min(100, info.Received * 100 / info.Total))
+                                : 0;
+                            _ffmpegStatus.Text = string.Format(
+                                "{0}  {1:0.0} / {2:0.0} MB（{3}%）",
+                                info.SourceName,
+                                info.Received / 1048576.0,
+                                info.Total / 1048576.0,
+                                percent);
+                        }
+                    });
+                string installed = await FfmpegDownloader.DownloadBestAsync(progress, CancellationToken.None);
+                _ffmpegBox.Text = installed;
+                UpdateFfmpegStatus();
+                MessageBox.Show(this, "FFmpeg 下载完成：\r\n" + installed, "asysmic",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                _ffmpegStatus.Text = "下载失败";
+                MessageBox.Show(this, "FFmpeg 下载失败：\r\n" + ex.Message, "asysmic",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _downloading = false;
+                _ffmpegDownloadButton.Enabled = true;
+                _ffmpegDownloadButton.Text = "下载 FFmpeg";
+            }
         }
 
         private void OnCancelClick(object sender, EventArgs e)
@@ -375,6 +512,7 @@ namespace AsysMic
             s.Channels = ParseInt(GetSelectedValue(_channelsCombo, "2"), 2);
             s.BitDepth = ParseInt(GetSelectedValue(_bitDepthCombo, "16"), 16);
             s.BitRateKbps = ParseInt(GetSelectedValue(_bitRateCombo, "192"), 192);
+            s.FfmpegPath = _ffmpegBox.Text.Trim();
             s.LastRecording = _source.LastRecording;
 
             try

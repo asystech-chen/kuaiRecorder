@@ -107,6 +107,7 @@ namespace AsysMic
             {
                 DpiHelper.ScaleFormIfNeeded(this, new Size(DesignWidth, DesignHeight));
                 LayoutMeters();
+                BeginInvoke((Action)CheckEncoderOnStartup);
             };
             FormClosing += OnFormClosingHandler;
         }
@@ -1082,6 +1083,32 @@ namespace AsysMic
             {
                 _playback.Seek(_trackBar.Value / 1000.0);
                 UpdatePlaybackUi();
+            }
+        }
+
+        private void CheckEncoderOnStartup()
+        {
+            if (_settings.FfmpegPromptDismissed)
+            {
+                return;
+            }
+            if (_settings.Format != AppSettings.FormatM4a && _settings.Format != AppSettings.FormatMp3)
+            {
+                return;
+            }
+            if (EncoderProbe.HasFfmpeg(_settings.FfmpegPath) || EncoderProbe.HasMediaFoundation())
+            {
+                return;
+            }
+            _settings.FfmpegPromptDismissed = true;
+            TrySaveSettings();
+            DialogResult answer = MessageBox.Show(this,
+                "当前系统没有可用的音频编码器（未找到 FFmpeg，Windows 自带的 Media Foundation 也不可用）。\r\n\r\n" +
+                "是否现在下载 FFmpeg（约 60MB）？也可在设置页手动指定 ffmpeg.exe 路径。",
+                "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer == DialogResult.Yes)
+            {
+                OnSettingsClick(this, EventArgs.Empty);
             }
         }
 

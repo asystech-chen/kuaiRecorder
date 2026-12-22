@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using NAudio.MediaFoundation;
 using NAudio.Wave;
@@ -6,8 +7,7 @@ using NAudio.Wave;
 namespace AsysMic
 {
     /// <summary>
-    /// 使用 Windows 自带的 Media Foundation 编码器把 WAV 转成 M4A (AAC) / MP3。
-    /// 不需要 FFmpeg。
+    /// 把 WAV 转成 M4A (AAC) / MP3：优先 FFmpeg，其次 Windows 自带的 Media Foundation。
     /// </summary>
     internal static class FormatConverter
     {
@@ -15,16 +15,46 @@ namespace AsysMic
 
         public static void Convert(string wavPath, string outputPath, AppSettings settings)
         {
-            EnsureMediaFoundation();
-            int bitRate = settings.BitRateKbps * 1000;
             if (settings.Format == AppSettings.FormatWav)
             {
                 File.Copy(wavPath, outputPath, true);
                 return;
             }
+            int bitRate = settings.BitRateKbps * 1000;
+            string ffmpeg = FfmpegLocator.Find(settings.FfmpegPath);
+
+            if (ffmpeg != null)
+            {
+                try
+                {
+                    EncodeWithFfmpeg(ffmpeg, wavPath, outputPath, settings.Format, settings.BitRateKbps);
+                    return;
+                }
+                catch (Exception ffmpegError)
+                {
+                    // FFmpeg 失败时退回 Media Foundation 再试；都不可用才把错误抛给调用方。
+                    try
+                    {
+                        ConvertWithMediaFoundation(wavPath, outputPath, settings.Format, bitRate);
+                        return;
+                    }
+                    catch
+                    {
+                        throw new InvalidOperationException(
+                            "FFmpeg 转码失败：" + ffmpegError.Message, ffmpegError);
+                    }
+                }
+            }
+
+            ConvertWithMediaFoundation(wavPath, outputPath, settings.Format, bitRate);
+        }
+
+        private static void ConvertWithMediaFoundation(string wavPath, string outputPath, string format, int bitRate)
+        {
+            EnsureMediaFoundation();
             try
             {
-                Encode(wavPath, outputPath, settings.Format, bitRate);
+                Encode(wavPath, outputPath, format, bitRate);
             }
             catch
             {
@@ -33,8 +63,57 @@ namespace AsysMic
                     throw;
                 }
                 // 有些采样率/声道组合不支持所选码率，退回 192 kbps 再试一次。
-                Encode(wavPath, outputPath, settings.Format, 192000);
+                Encode(wavPath, outputPath, format, 192000);
             }
+        }
+
+        private static void EncodeWithFfmpeg(string ffmpeg, string wavPath, string outputPath, string format, int kbps)
+        {
+            string args;
+            if (format == AppSettings.FormatM4a)
+            {
+                args = "-y -hide_banner -loglevel error -i " + Quote(wavPath) +
+                       " -vn -c:a aac -b:a " + kbps + "k -movflags +faststart -f mp4 " + Quote(outputPath);
+            }
+            else
+            {
+                args = "-y -hide_banner -loglevel error -i " + Quote(wavPath) +
+                       " -vn -c:a libmp3lame -b:a " + kbps + "k -f mp3 " + Quote(outputPath);
+            }
+
+            ProcessStartInfo psi = new ProcessStartInfo();
+            psi.FileName = ffmpeg;
+            psi.Arguments = args;
+            psi.UseShellExecute = false;
+            psi.CreateNoWindow = true;
+            psi.RedirectStandardError = true;
+            psi.RedirectStandardOutput = true;
+            using (Process p = Process.Start(psi))
+            {
+                string err = p.StandardError.ReadToEnd();
+                p.StandardOutput.ReadToEnd();
+                if (!p.WaitForExit(120000))
+                {
+                    try
+                    {
+                        p.Kill();
+                    }
+                    catch
+                    {
+                    }
+                    throw new InvalidOperationException("FFmpeg 转码超时");
+                }
+                if (p.ExitCode != 0 || !File.Exists(outputPath))
+                {
+                    throw new InvalidOperationException(
+                        "FFmpeg 退出码 " + p.ExitCode + "：" + err.Trim());
+                }
+            }
+        }
+
+        private static string Quote(string arg)
+        {
+            return "\"" + arg.Replace("\"", "\\\"") + "\"";
         }
 
         private static void Encode(string wavPath, string outputPath, string format, int bitRate)
