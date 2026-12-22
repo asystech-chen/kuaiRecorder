@@ -1,7 +1,7 @@
 using System;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 任意声道数转 1 或 2 声道（音量为浮点采样）。

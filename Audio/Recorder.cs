@@ -6,7 +6,7 @@ using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 常驻的音频会话：预览时也保持采集，实时提供麦克风 / 系统声音电平；
@@ -123,7 +123,7 @@ namespace KuaiRecorder
 
             _thread = new Thread(RecordLoop);
             _thread.IsBackground = true;
-            _thread.Name = "KuaiRecorder.Live";
+            _thread.Name = "AsysMic.Live";
             _previewRunning = true;
             _thread.Start();
         }
@@ -156,7 +156,7 @@ namespace KuaiRecorder
             string writePath;
             if (_needsConversion)
             {
-                string tempDir = Path.Combine(Path.GetTempPath(), "KuaiRecorder");
+                string tempDir = Path.Combine(Path.GetTempPath(), "AsysMic");
                 Directory.CreateDirectory(tempDir);
                 writePath = Path.Combine(tempDir, Guid.NewGuid().ToString("N") + ".wav");
             }
@@ -652,7 +652,7 @@ namespace KuaiRecorder
 
             if (_settings.NamingMode == AppSettings.NamingTime)
             {
-                string stem = "快录_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+                string stem = "asysmic_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
                 string path = Path.Combine(_settings.OutputDirectory, stem + extension);
                 int n = 2;
                 while (File.Exists(path))
@@ -665,23 +665,23 @@ namespace KuaiRecorder
 
             int number = FindNextNumber(_settings.OutputDirectory);
             string numbered = Path.Combine(_settings.OutputDirectory,
-                string.Format("快录_{0:000}{1}", number, extension));
+                string.Format("asysmic_{0:000}{1}", number, extension));
             while (File.Exists(numbered))
             {
                 number++;
                 numbered = Path.Combine(_settings.OutputDirectory,
-                    string.Format("快录_{0:000}{1}", number, extension));
+                    string.Format("asysmic_{0:000}{1}", number, extension));
             }
             return numbered;
         }
 
-        /// <summary>扫描输出目录里已有的“快录_数字”文件，取最大编号 + 1。</summary>
+        /// <summary>扫描输出目录里已有的“asysmic_数字”文件，取最大编号 + 1。</summary>
         private static int FindNextNumber(string directory)
         {
             int max = 0;
             try
             {
-                foreach (string file in Directory.GetFiles(directory, "快录_*"))
+                foreach (string file in Directory.GetFiles(directory, "asysmic_*"))
                 {
                     string name = Path.GetFileNameWithoutExtension(file);
                     if (name.Length <= 3)

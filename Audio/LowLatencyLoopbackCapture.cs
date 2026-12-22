@@ -1,7 +1,7 @@
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 与 NAudio.Wave.WasapiLoopbackCapture 相同，但允许指定 event sync 与较小的缓冲，

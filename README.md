@@ -1,4 +1,4 @@
-# 快录 KuaiRecorder
+# asysmic
 
 简单轻快的 Windows 录音工具（.NET Framework 4.8 + WinForms + NAudio 2.2.1）。
 
@@ -14,8 +14,8 @@
 - 输出：WAV（16/24 位）、M4A (AAC)、MP3；可选 44.1/48 kHz、单声道/立体声、码率
   - 有损格式使用 Windows 自带的 Media Foundation 编码器，停止录音后转码，不需要 FFmpeg
 - 设置页：设备、录制麦克风、系统声音、降噪、输出目录、文件命名、格式相关选项、恢复出厂设置
-- 文件命名：默认自动编号（`快录_001.wav`、`快录_002.wav`…，扫描输出目录取最大编号 +1，不会覆盖），可在设置里改为日期时间命名
-- 设置保存在 `%APPDATA%\KuaiRecorder\settings.ini`
+- 文件命名：默认自动编号（`asysmic_001.wav`、`asysmic_002.wav`…，扫描输出目录取最大编号 +1，不会覆盖），可在设置里改为日期时间命名
+- 设置保存在 `%APPDATA%\AsysMic\settings.ini`
 
 ## 构建
 
@@ -23,7 +23,7 @@
 ./build.sh
 ```
 
-产物在 `build/`：`KuaiRecorder.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET。
+产物在 `build/`：`AsysMic.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET。
 需要 .NET SDK（可用 `~/.dotnet/dotnet`，脚本会优先用它）。
 
 ## 目录

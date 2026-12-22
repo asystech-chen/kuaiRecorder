@@ -1,7 +1,7 @@
 using System;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>麦克风录音增益（音量），可运行时实时调整。</summary>
     internal sealed class GainSampleProvider : ISampleProvider

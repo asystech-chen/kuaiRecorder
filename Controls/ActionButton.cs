@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 原生 WinForms 按钮 + 运行时绘制的图标（无文字）。

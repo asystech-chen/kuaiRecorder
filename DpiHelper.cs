@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 在创建任何窗口之前启用 system DPI awareness。

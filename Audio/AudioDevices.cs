@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using NAudio.CoreAudioApi;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     internal sealed class DeviceChoice
     {

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>实时电平波形（从右向左滚动），放在原生 Panel 里使用。</summary>
     internal sealed class WaveformView : Control

@@ -5,7 +5,7 @@ using NAudio.MediaFoundation;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>播放上一次录音（单文件，或分轨时的两个文件混合预览）。</summary>
     internal sealed class Playback : IDisposable

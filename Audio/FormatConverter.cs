@@ -3,7 +3,7 @@ using System.IO;
 using NAudio.MediaFoundation;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 使用 Windows 自带的 Media Foundation 编码器把 WAV 转成 M4A (AAC) / MP3。

@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>水平音量条：按 dBFS 显示（-60..0），绿/黄/红三段。</summary>
     internal sealed class LevelMeter : Control

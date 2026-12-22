@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>SpeexDSP 预处理器的 P/Invoke 封装（仅用到降噪部分）。</summary>
     internal sealed class SpeexNoiseReducer : IDisposable

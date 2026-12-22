@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// 轻量电平条（外观接近系统 ProgressBar）。

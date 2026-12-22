@@ -1,7 +1,7 @@
 using System;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>读取采样并记录本块的峰值与 RMS，供波形和音量条使用。</summary>
     internal sealed class MeteringSampleProvider : ISampleProvider

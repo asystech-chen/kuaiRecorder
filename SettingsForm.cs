@@ -4,7 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     internal sealed class ChoiceItem
     {
@@ -143,12 +143,12 @@ namespace KuaiRecorder
             _namingCombo.Items.Add(new ChoiceItem
             {
                 Value = AppSettings.NamingNumber,
-                Label = "自动编号（快录_001、快录_002…）"
+                Label = "自动编号（asysmic_001、asysmic_002…）"
             });
             _namingCombo.Items.Add(new ChoiceItem
             {
                 Value = AppSettings.NamingTime,
-                Label = "日期时间（快录_2026-12-15_20-30-00）"
+                Label = "日期时间（asysmic_2026-12-15_20-30-00）"
             });
             AddRow("文件命名", _namingCombo, 36);
 
@@ -188,7 +188,7 @@ namespace KuaiRecorder
             hint.ForeColor = SystemColors.GrayText;
             hint.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
             hint.Text = "WAV 为无损 PCM；M4A / MP3 在停止录音后用 Windows 自带的编码器转换。\r\n" +
-                        "设置保存在 %APPDATA%\\KuaiRecorder\\settings.ini。";
+                        "设置保存在 %APPDATA%\\AsysMic\\settings.ini。";
             Controls.Add(hint);
 
             _resetButton = MakeButton("恢复出厂设置");

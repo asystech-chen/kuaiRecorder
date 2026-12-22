@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     internal sealed class MainForm : Form
     {
@@ -66,7 +66,7 @@ namespace KuaiRecorder
 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            Text = "快录";
+            Text = "asysmic";
             Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
             BackColor = SystemColors.Control;
             Icon appIcon = AppIcon.Get();
@@ -627,7 +627,7 @@ namespace KuaiRecorder
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "快录",
+                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "asysmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -795,7 +795,7 @@ namespace KuaiRecorder
             Recorder rec = _recorder;
             if (rec == null)
             {
-                MessageBox.Show(this, "无法开始录音：\r\n音频设备初始化失败。", "快录",
+                MessageBox.Show(this, "无法开始录音：\r\n音频设备初始化失败。", "asysmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -809,7 +809,7 @@ namespace KuaiRecorder
                 ApplyState();
                 if (!string.IsNullOrEmpty(rec.LastWarning))
                 {
-                    MessageBox.Show(this, rec.LastWarning, "快录",
+                    MessageBox.Show(this, rec.LastWarning, "asysmic",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
@@ -817,7 +817,7 @@ namespace KuaiRecorder
             {
                 _state = RecState.Idle;
                 ApplyState();
-                MessageBox.Show(this, "无法开始录音：\r\n" + ex.Message, "快录",
+                MessageBox.Show(this, "无法开始录音：\r\n" + ex.Message, "asysmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -850,7 +850,7 @@ namespace KuaiRecorder
             }
             DialogResult answer = MessageBox.Show(this,
                 "放弃当前这段录音并重新录制？\r\n已录制的内容将被删除。",
-                "快录", MessageBoxButtons.YesNo, MessageBoxIcon.None,
+                "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.None,
                 MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes)
             {
@@ -902,7 +902,7 @@ namespace KuaiRecorder
                 ApplyState();
                 if (recError != null)
                 {
-                    MessageBox.Show(this, "录音过程中出现错误：\r\n" + recError.Message, "快录",
+                    MessageBox.Show(this, "录音过程中出现错误：\r\n" + recError.Message, "asysmic",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 return;
@@ -959,7 +959,7 @@ namespace KuaiRecorder
                 MessageBox.Show(this,
                     "转码失败，已保留 WAV 文件：\r\n" + fallback + "\r\n\r\n" +
                     (convertError != null ? convertError.Message : "未知错误"),
-                    "快录", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    "asysmic", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             _state = RecState.Idle;
             ApplyState();
@@ -1005,7 +1005,7 @@ namespace KuaiRecorder
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法播放录音：\r\n" + ex.Message, "快录",
+                MessageBox.Show(this, "无法播放录音：\r\n" + ex.Message, "asysmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             UpdatePlaybackUi();
@@ -1117,7 +1117,7 @@ namespace KuaiRecorder
             if (_state == RecState.Saving)
             {
                 e.Cancel = true;
-                MessageBox.Show(this, "正在保存录音，请稍候。", "快录",
+                MessageBox.Show(this, "正在保存录音，请稍候。", "asysmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -1126,7 +1126,7 @@ namespace KuaiRecorder
             {
                 DialogResult answer = MessageBox.Show(this,
                     "正在录音，退出前将结束并保存当前录音。\r\n确定退出吗？",
-                    "快录", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                    "asysmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                     MessageBoxDefaultButton.Button2);
                 if (answer != DialogResult.Yes)
                 {

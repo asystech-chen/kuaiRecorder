@@ -8,7 +8,7 @@ if [ ! -x "$DOTNET" ]; then
 fi
 
 echo "== 构建 Windows exe =="
-"$DOTNET" build KuaiRecorder.csproj -c Release -o build
+"$DOTNET" build AsysMic.csproj -c Release -o build
 
 echo
-ls -lh build/KuaiRecorder.exe
+ls -lh build/AsysMic.exe

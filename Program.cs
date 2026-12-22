@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     internal static class Program
     {
@@ -26,7 +26,7 @@ namespace KuaiRecorder
 
         private static void ShowFatal(Exception error)
         {
-            MessageBox.Show("程序出现异常：\r\n" + error.Message, "快录",
+            MessageBox.Show("程序出现异常：\r\n" + error.Message, "asysmic",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

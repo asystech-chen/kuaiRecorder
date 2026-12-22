@@ -1,7 +1,7 @@
 using System;
 using NAudio.Wave;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
     /// NAudio 2.x 的 ToSampleProvider() 不认 WAVE_FORMAT_EXTENSIBLE（0xFFFE）。

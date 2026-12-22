@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>
-    /// 应用设置。保存在 %APPDATA%\KuaiRecorder\settings.ini。
+    /// 应用设置。保存在 %APPDATA%\AsysMic\settings.ini。
     /// </summary>
     internal sealed class AppSettings
     {
@@ -39,7 +39,7 @@ namespace KuaiRecorder
             {
                 return Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "KuaiRecorder");
+                    "AsysMic");
             }
         }
 
@@ -56,7 +56,7 @@ namespace KuaiRecorder
             {
                 music = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             }
-            s.OutputDirectory = Path.Combine(music, "快录");
+            s.OutputDirectory = Path.Combine(music, "asysmic");
             return s;
         }
 
@@ -124,7 +124,7 @@ namespace KuaiRecorder
         {
             Directory.CreateDirectory(SettingsDirectory);
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("# KuaiRecorder 设置");
+            sb.AppendLine("# AsysMic 设置");
             sb.AppendLine("[quickrec]");
             Append(sb, "record_microphone", RecordMicrophone ? "1" : "0");
             Append(sb, "input_device_id", InputDeviceId);

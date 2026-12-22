@@ -3,7 +3,7 @@ using System.Drawing;
 using System.IO;
 using System.Reflection;
 
-namespace KuaiRecorder
+namespace AsysMic
 {
     /// <summary>从程序集内嵌资源加载应用图标（窗口标题栏/任务栏用）。</summary>
     internal static class AppIcon
@@ -18,7 +18,7 @@ namespace KuaiRecorder
                 try
                 {
                     Assembly asm = Assembly.GetExecutingAssembly();
-                    using (Stream s = asm.GetManifestResourceStream("KuaiRecorder.app.ico"))
+                    using (Stream s = asm.GetManifestResourceStream("AsysMic.app.ico"))
                     {
                         if (s != null)
                         {
