@@ -1,4 +1,4 @@
-# asysmic
+# ASYSmic
 
 简单轻快的 Windows 录音工具（.NET Framework 4.8 + WinForms + NAudio 2.2.1）。
 

@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -17,7 +18,7 @@ namespace AsysMic
                 ControlStyles.UserPaint |
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw, true);
-            BackColor = SystemColors.Window;
+            BackColor = Theme.InputBack;
             DoubleBuffered = true;
         }
 
@@ -60,7 +61,7 @@ namespace AsysMic
             float radius = track.Height / 2f;
             using (GraphicsPath trackPath = Theme.RoundRect(track, radius))
             {
-                using (SolidBrush bg = new SolidBrush(SystemColors.ControlLight))
+                using (SolidBrush bg = new SolidBrush(Theme.DividerColor))
                 {
                     g.FillPath(bg, trackPath);
                 }

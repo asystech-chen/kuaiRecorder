@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -142,8 +143,8 @@ namespace AsysMic
             double v = Value;
             bool active = Enabled && Interactable;
 
-            Color track = active ? Theme.Track : Color.FromArgb(0xEA, 0xEC, 0xF0);
-            Color fill = active ? Theme.Playback : Theme.TextDisabled;
+            Color track = active ? Theme.DividerColor : Color.FromArgb(0xEA, 0xEC, 0xF0);
+            Color fill = active ? Theme.AccentBlue : Theme.MutedText;
 
             using (GraphicsPath bgPath = Theme.RoundRect(
                        new RectangleF(pad, y, usable, trackH), trackH / 2f))
@@ -167,7 +168,7 @@ namespace AsysMic
             {
                 float thumbR = 6f * scale;
                 float tx = pad + usable * (float)v;
-                using (SolidBrush b = new SolidBrush(Theme.Playback))
+                using (SolidBrush b = new SolidBrush(Theme.AccentBlue))
                 {
                     g.FillEllipse(b, tx - thumbR, Height / 2f - thumbR, thumbR * 2f, thumbR * 2f);
                 }

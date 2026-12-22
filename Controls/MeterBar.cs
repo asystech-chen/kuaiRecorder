@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -22,7 +23,7 @@ namespace AsysMic
                 ControlStyles.UserPaint |
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw, true);
-            BackColor = SystemColors.Window;
+            BackColor = Theme.InputBack;
             DoubleBuffered = true;
         }
 
@@ -70,11 +71,11 @@ namespace AsysMic
 
             float scale = Math.Max(1f, DeviceDpi / 96f);
             RectangleF track = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
-            using (SolidBrush bg = new SolidBrush(SystemColors.ControlLight))
+            using (SolidBrush bg = new SolidBrush(Theme.DividerColor))
             {
                 g.FillRectangle(bg, track);
             }
-            using (Pen border = new Pen(SystemColors.ControlDark, Math.Max(1f, scale)))
+            using (Pen border = new Pen(Theme.InputBorder, Math.Max(1f, scale)))
             {
                 g.DrawRectangle(border, track.X, track.Y, track.Width, track.Height);
             }
@@ -85,7 +86,7 @@ namespace AsysMic
             if (fillWidth > 0.5f)
             {
                 Color fillColor = _dimmed
-                    ? SystemColors.ControlDark
+                    ? Theme.InputBorder
                     : Color.FromArgb(0x06, 0xB0, 0x25); // Windows 进度条绿
                 using (SolidBrush fill = new SolidBrush(fillColor))
                 {

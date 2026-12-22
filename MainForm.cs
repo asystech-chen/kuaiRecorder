@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -68,7 +69,8 @@ namespace AsysMic
             AutoScaleMode = AutoScaleMode.Dpi;
             Text = "ASYSmic";
             Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
-            BackColor = SystemColors.Control;
+            BackColor = Theme.FormBack;
+            ForeColor = Theme.TextColor;
             Icon appIcon = AppIcon.Get();
             if (appIcon != null)
             {
@@ -119,7 +121,7 @@ namespace AsysMic
             Label deviceLabel = new Label();
             deviceLabel.Text = "设备";
             deviceLabel.AutoSize = true;
-            deviceLabel.ForeColor = SystemColors.ControlText;
+            deviceLabel.ForeColor = Theme.TextColor;
             deviceLabel.Location = new Point(16, 18);
             Controls.Add(deviceLabel);
 
@@ -153,19 +155,19 @@ namespace AsysMic
 
             _wavePanel = new Panel();
             _wavePanel.BorderStyle = BorderStyle.FixedSingle;
-            _wavePanel.BackColor = SystemColors.Window;
+            _wavePanel.BackColor = Theme.InputBack;
             _wavePanel.Location = new Point(16, 50);
             _wavePanel.Size = new Size(428, 86);
             Controls.Add(_wavePanel);
 
             _wave = new WaveformView();
             _wave.Dock = DockStyle.Fill;
-            _wave.BackColor = SystemColors.Window;
+            _wave.BackColor = Theme.InputBack;
             _wavePanel.Controls.Add(_wave);
 
             _meterPanel = new Panel();
             _meterPanel.BorderStyle = BorderStyle.FixedSingle;
-            _meterPanel.BackColor = SystemColors.Window;
+            _meterPanel.BackColor = Theme.InputBack;
             _meterPanel.Location = new Point(16, 142);
             _meterPanel.Size = new Size(428, 52);
             Controls.Add(_meterPanel);
@@ -204,7 +206,7 @@ namespace AsysMic
             _timerLabel.Size = new Size(428, 36);
             _timerLabel.TextAlign = ContentAlignment.MiddleCenter;
             _timerLabel.Font = new Font("Microsoft YaHei UI", 20F, FontStyle.Regular);
-            _timerLabel.ForeColor = SystemColors.ControlText;
+            _timerLabel.ForeColor = Theme.TextColor;
             _timerLabel.Text = "00:00:00.000";
             Controls.Add(_timerLabel);
 
@@ -236,7 +238,7 @@ namespace AsysMic
             _volumeLabel = new Label();
             _volumeLabel.Text = "音量";
             _volumeLabel.AutoSize = true;
-            _volumeLabel.ForeColor = SystemColors.ControlText;
+            _volumeLabel.ForeColor = Theme.TextColor;
             _volumeLabel.Location = new Point(16, 306);
             Controls.Add(_volumeLabel);
 
@@ -261,13 +263,13 @@ namespace AsysMic
             _volumeValueLabel.Location = new Point(392, 306);
             _volumeValueLabel.Size = new Size(52, 20);
             _volumeValueLabel.TextAlign = ContentAlignment.MiddleRight;
-            _volumeValueLabel.ForeColor = SystemColors.ControlText;
+            _volumeValueLabel.ForeColor = Theme.TextColor;
             _volumeValueLabel.Text = _volumeBar.Value + "%";
             Controls.Add(_volumeValueLabel);
 
             _playPanel = new Panel();
             _playPanel.BorderStyle = BorderStyle.FixedSingle;
-            _playPanel.BackColor = SystemColors.Window;
+            _playPanel.BackColor = Theme.InputBack;
             _playPanel.Location = new Point(16, 338);
             _playPanel.Size = new Size(428, 90);
             Controls.Add(_playPanel);
@@ -275,7 +277,7 @@ namespace AsysMic
             _playButton = new IconButton();
             _playButton.Kind = IconKind.Play;
             _playButton.IconSize = 22;
-            _playButton.BackColor = SystemColors.Window;
+            _playButton.BackColor = Theme.InputBack;
             _playButton.Location = new Point(10, 25);
             _playButton.Size = new Size(40, 40);
             _playButton.Click += OnPlayClick;
@@ -285,10 +287,10 @@ namespace AsysMic
             _lastFileLabel = new Label();
             _lastFileLabel.AutoSize = false;
             _lastFileLabel.AutoEllipsis = true;
-            _lastFileLabel.BackColor = SystemColors.Window;
+            _lastFileLabel.BackColor = Theme.InputBack;
             _lastFileLabel.Location = new Point(58, 12);
             _lastFileLabel.Size = new Size(356, 20);
-            _lastFileLabel.ForeColor = SystemColors.ControlText;
+            _lastFileLabel.ForeColor = Theme.TextColor;
             _lastFileLabel.Text = "还没有录音";
             _playPanel.Controls.Add(_lastFileLabel);
 
@@ -300,7 +302,7 @@ namespace AsysMic
             _trackBar.LargeChange = 100;
             _trackBar.TickStyle = TickStyle.None;
             _trackBar.AutoSize = false;
-            _trackBar.BackColor = SystemColors.Window;
+            _trackBar.BackColor = Theme.InputBack;
             _trackBar.Location = new Point(52, 42);
             _trackBar.Size = new Size(250, 26);
             _trackBar.Enabled = false;
@@ -312,11 +314,11 @@ namespace AsysMic
 
             _playTimeLabel = new Label();
             _playTimeLabel.AutoSize = false;
-            _playTimeLabel.BackColor = SystemColors.Window;
+            _playTimeLabel.BackColor = Theme.InputBack;
             _playTimeLabel.Location = new Point(306, 44);
             _playTimeLabel.Size = new Size(112, 20);
             _playTimeLabel.TextAlign = ContentAlignment.MiddleRight;
-            _playTimeLabel.ForeColor = SystemColors.GrayText;
+            _playTimeLabel.ForeColor = Theme.MutedText;
             _playTimeLabel.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
             _playTimeLabel.Text = "00:00 / 00:00";
             _playPanel.Controls.Add(_playTimeLabel);
@@ -325,7 +327,7 @@ namespace AsysMic
         private static MeterBar MakeMeterBar()
         {
             MeterBar bar = new MeterBar();
-            bar.BackColor = SystemColors.Window;
+            bar.BackColor = Theme.InputBack;
             return bar;
         }
 
@@ -337,8 +339,8 @@ namespace AsysMic
             label.Size = new Size(70, 18);
             label.TextAlign = ContentAlignment.MiddleLeft;
             label.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
-            label.ForeColor = SystemColors.ControlText;
-            label.BackColor = SystemColors.Window;
+            label.ForeColor = Theme.TextColor;
+            label.BackColor = Theme.InputBack;
             return label;
         }
 
@@ -349,8 +351,8 @@ namespace AsysMic
             label.Size = new Size(49, 18);
             label.TextAlign = ContentAlignment.MiddleRight;
             label.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
-            label.ForeColor = SystemColors.GrayText;
-            label.BackColor = SystemColors.Window;
+            label.ForeColor = Theme.MutedText;
+            label.BackColor = Theme.InputBack;
             return label;
         }
 
@@ -407,11 +409,11 @@ namespace AsysMic
         {
             bool micOn = _settings.RecordMicrophone;
             bool sysOn = _settings.RecordSystemAudio;
-            _micLabel.ForeColor = micOn ? SystemColors.ControlText : SystemColors.GrayText;
-            _micDbLabel.ForeColor = micOn ? SystemColors.ControlText : SystemColors.GrayText;
+            _micLabel.ForeColor = micOn ? Theme.TextColor : Theme.MutedText;
+            _micDbLabel.ForeColor = micOn ? Theme.TextColor : Theme.MutedText;
             _micMeter.Dimmed = !micOn;
-            _sysLabel.ForeColor = sysOn ? SystemColors.ControlText : SystemColors.GrayText;
-            _sysDbLabel.ForeColor = sysOn ? SystemColors.ControlText : SystemColors.GrayText;
+            _sysLabel.ForeColor = sysOn ? Theme.TextColor : Theme.MutedText;
+            _sysDbLabel.ForeColor = sysOn ? Theme.TextColor : Theme.MutedText;
             _sysMeter.Dimmed = !sysOn;
         }
 
@@ -515,7 +517,7 @@ namespace AsysMic
             _rerecordButton.Enabled = active;
             _toolTip.SetToolTip(_rerecordButton, "放弃本段并重新录制");
 
-            _wave.SetBarColor(recording ? Theme.Accent : SystemColors.ControlDark);
+            _wave.SetBarColor(recording ? Theme.Accent : Theme.InputBorder);
 
             bool canPlay = idle && !string.IsNullOrEmpty(_lastPath) && File.Exists(_lastPath);
             _playButton.Enabled = canPlay;
@@ -535,7 +537,7 @@ namespace AsysMic
             {
                 _lastPath = "";
                 _lastFileLabel.Text = "还没有录音";
-                _lastFileLabel.ForeColor = SystemColors.GrayText;
+                _lastFileLabel.ForeColor = Theme.MutedText;
                 _playTimeLabel.Text = "00:00 / 00:00";
                 _updatingTrack = true;
                 try
@@ -551,7 +553,7 @@ namespace AsysMic
             else
             {
                 _lastFileLabel.Text = Path.GetFileName(_lastPath);
-                _lastFileLabel.ForeColor = SystemColors.ControlText;
+                _lastFileLabel.ForeColor = Theme.TextColor;
                 EnsurePlaybackOpen();
             }
         }

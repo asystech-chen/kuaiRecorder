@@ -1,49 +1,10 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using AsysCommon.UI;
 
 namespace AsysMic
 {
-    internal static class Theme
-    {
-        public static readonly Color Background = Color.FromArgb(0xF5, 0xF6, 0xF8);
-        public static readonly Color Card = Color.White;
-        public static readonly Color Border = Color.FromArgb(0xE4, 0xE7, 0xEC);
-        public static readonly Color Text = Color.FromArgb(0x1F, 0x23, 0x29);
-        public static readonly Color TextSecondary = Color.FromArgb(0x6B, 0x72, 0x80);
-        public static readonly Color TextDisabled = Color.FromArgb(0xB4, 0xBA, 0xC3);
-        public static readonly Color Accent = Color.FromArgb(0xE5, 0x48, 0x4D);
-        public static readonly Color AccentHover = Color.FromArgb(0xCF, 0x3C, 0x41);
-        public static readonly Color AccentPressed = Color.FromArgb(0xB9, 0x34, 0x39);
-        public static readonly Color Playback = Color.FromArgb(0x3B, 0x6E, 0xF6);
-        public static readonly Color Hover = Color.FromArgb(0xEC, 0xEE, 0xF2);
-        public static readonly Color Pressed = Color.FromArgb(0xE1, 0xE4, 0xEA);
-        public static readonly Color DisabledBg = Color.FromArgb(0xF0, 0xF1, 0xF3);
-        public static readonly Color Track = Color.FromArgb(0xD9, 0xDD, 0xE3);
-        public static readonly Color WaveIdle = Color.FromArgb(0xD3, 0xD8, 0xDF);
-        public static readonly Color WaveActive = Accent;
-        public static readonly Color SoftLine = Color.FromArgb(0xEE, 0xF0, 0xF3);
-
-        public static GraphicsPath RoundRect(RectangleF rect, float radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            float r = Math.Max(0f, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2f));
-            if (r <= 0.1f)
-            {
-                path.AddRectangle(rect);
-                return path;
-            }
-
-            float d = r * 2f;
-            path.AddArc(rect.X, rect.Y, d, d, 180f, 90f);
-            path.AddArc(rect.Right - d, rect.Y, d, d, 270f, 90f);
-            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0f, 90f);
-            path.AddArc(rect.X, rect.Bottom - d, d, d, 90f, 90f);
-            path.CloseFigure();
-            return path;
-        }
-    }
-
     internal enum IconKind
     {
         Record,

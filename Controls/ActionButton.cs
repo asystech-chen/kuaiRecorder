@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -13,8 +14,8 @@ namespace AsysMic
     {
         private IconKind _kind = IconKind.Settings;
         private int _iconSize = 24;
-        private Color _iconColor = SystemColors.ControlText;
-        private Color _disabledColor = SystemColors.GrayText;
+        private Color _iconColor = Theme.TextColor;
+        private Color _disabledColor = Theme.MutedText;
 
         public IconButton()
         {

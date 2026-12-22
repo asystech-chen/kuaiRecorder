@@ -39,6 +39,13 @@
     <None Include="lib\speexdsp.dll" CopyToOutputDirectory="PreserveNewest" Link="speexdsp.dll" />
   </ItemGroup>
 
+
+  <ItemGroup>
+    <Compile Include="../asys-common/dotnet/UI/DpiHelper.cs" Link="Common/DpiHelper.cs" />
+    <Compile Include="../asys-common/dotnet/UI/Theme.cs" Link="Common/Theme.cs" />
+    <Compile Include="../asys-common/dotnet/UI/UiStyle.cs" Link="Common/UiStyle.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="assets\app.ico" LogicalName="AsysMic.app.ico" />
   </ItemGroup>

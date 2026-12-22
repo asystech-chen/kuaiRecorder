@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -15,13 +16,13 @@ namespace AsysMic
                 ControlStyles.UserPaint |
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw, true);
-            BackColor = Theme.Background;
+            BackColor = Theme.FormBack;
             DoubleBuffered = true;
         }
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            e.Graphics.Clear(Theme.Background);
+            e.Graphics.Clear(Theme.FormBack);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -34,11 +35,11 @@ namespace AsysMic
                        new RectangleF(0.5f * scale, 0.5f * scale,
                            Width - 1f * scale, Height - 1f * scale), 12f * scale))
             {
-                using (SolidBrush b = new SolidBrush(Theme.Card))
+                using (SolidBrush b = new SolidBrush(Theme.PanelBack))
                 {
                     g.FillPath(b, path);
                 }
-                using (Pen p = new Pen(Theme.Border, Math.Max(1f, scale)))
+                using (Pen p = new Pen(Theme.DividerColor, Math.Max(1f, scale)))
                 {
                     g.DrawPath(p, path);
                 }

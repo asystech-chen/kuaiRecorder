@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -11,7 +12,7 @@ namespace AsysMic
     {
         private const int MaxBars = 96;
         private readonly List<float> _levels = new List<float>();
-        private Color _barColor = SystemColors.ControlDark;
+        private Color _barColor = Theme.InputBorder;
 
         public WaveformView()
         {
@@ -20,7 +21,7 @@ namespace AsysMic
                 ControlStyles.UserPaint |
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw, true);
-            BackColor = SystemColors.Window;
+            BackColor = Theme.InputBack;
             DoubleBuffered = true;
         }
 
@@ -72,7 +73,7 @@ namespace AsysMic
             float slot = innerW / MaxBars;
             float barW = Math.Max(1.6f * scale, slot * 0.55f);
 
-            using (Pen center = new Pen(SystemColors.ControlLight, Math.Max(1f, scale * 0.8f)))
+            using (Pen center = new Pen(Theme.DividerColor, Math.Max(1f, scale * 0.8f)))
             {
                 g.DrawLine(center, padX, midY, Width - padX, midY);
             }

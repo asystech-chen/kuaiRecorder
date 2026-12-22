@@ -1,3 +1,4 @@
+using AsysCommon.UI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -65,7 +66,8 @@ namespace AsysMic
             AutoScaleMode = AutoScaleMode.Dpi;
             Text = "设置";
             Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
-            BackColor = SystemColors.Control;
+            BackColor = Theme.FormBack;
+            ForeColor = Theme.TextColor;
             Icon appIcon = AppIcon.Get();
             if (appIcon != null)
             {
@@ -134,6 +136,7 @@ namespace AsysMic
             Controls.Add(dirLabel);
 
             _outputDirBox = new TextBox();
+            UiStyle.TextBox(_outputDirBox);
             _outputDirBox.Location = new Point(ControlX, _y + 1);
             _outputDirBox.Size = new Size(232, 26);
             Controls.Add(_outputDirBox);
@@ -191,7 +194,7 @@ namespace AsysMic
             hint.AutoSize = false;
             hint.Location = new Point(LabelX, _y);
             hint.Size = new Size(514, 40);
-            hint.ForeColor = SystemColors.GrayText;
+            hint.ForeColor = Theme.MutedText;
             hint.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
             hint.Text = "WAV 为无损 PCM；M4A / MP3 在停止录音后转换：优先用 FFmpeg，\r\n" +
                         "未配置时用 Windows 自带的 Media Foundation 编码器。";
@@ -205,6 +208,7 @@ namespace AsysMic
             Controls.Add(ffmpegLabel);
 
             _ffmpegBox = new TextBox();
+            UiStyle.TextBox(_ffmpegBox);
             _ffmpegBox.Location = new Point(ControlX, 509);
             _ffmpegBox.Size = new Size(190, 26);
             Controls.Add(_ffmpegBox);
@@ -225,7 +229,7 @@ namespace AsysMic
             _ffmpegStatus.AutoSize = false;
             _ffmpegStatus.Location = new Point(ControlX, 544);
             _ffmpegStatus.Size = new Size(480, 34);
-            _ffmpegStatus.ForeColor = SystemColors.GrayText;
+            _ffmpegStatus.ForeColor = Theme.MutedText;
             _ffmpegStatus.AutoEllipsis = true;
             _ffmpegStatus.Text = "未指定时自动查找程序目录和 PATH。";
             Controls.Add(_ffmpegStatus);
@@ -249,9 +253,9 @@ namespace AsysMic
             Controls.Add(_saveButton);
 
             Label copyright = new Label();
-            copyright.Text = "© 2026 ASYS科技 版权所有";
+            copyright.Text = "ASYSmic " + GetVersion() + " · © 2026 ASYS科技 版权所有";
             copyright.AutoSize = true;
-            copyright.ForeColor = SystemColors.GrayText;
+            copyright.ForeColor = Theme.MutedText;
             copyright.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
             copyright.Location = new Point(LabelX, 642);
             Controls.Add(copyright);
@@ -469,6 +473,12 @@ namespace AsysMic
             }
         }
 
+        private static string GetVersion()
+        {
+            try { return System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString(3); }
+            catch { return "0.1.0"; }
+        }
+
         private void OnCancelClick(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
@@ -480,7 +490,7 @@ namespace AsysMic
             string dir = _outputDirBox.Text.Trim();
             if (dir.Length == 0)
             {
-                MessageBox.Show(this, "请填写输出目录。", "设置",
+                MessageBox.Show(this, "请填写输出目录。", "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 _outputDirBox.Focus();
                 return;
@@ -491,7 +501,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法创建输出目录：\r\n" + ex.Message, "设置",
+                MessageBox.Show(this, "无法创建输出目录：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -529,7 +539,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法保存设置：\r\n" + ex.Message, "设置",
+                MessageBox.Show(this, "无法保存设置：\r\n" + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -557,7 +567,7 @@ namespace AsysMic
             label.AutoSize = false;
             label.Size = new Size(110, 22);
             label.TextAlign = ContentAlignment.MiddleLeft;
-            label.ForeColor = SystemColors.ControlText;
+            label.ForeColor = Theme.TextColor;
             return label;
         }
 
@@ -568,6 +578,7 @@ namespace AsysMic
             combo.FlatStyle = FlatStyle.System;
             combo.IntegralHeight = false;
             combo.DropDownHeight = 260;
+            UiStyle.Combo(combo);
             return combo;
         }
 
@@ -577,6 +588,7 @@ namespace AsysMic
             check.Text = text;
             check.AutoSize = true;
             check.BackColor = Color.Transparent;
+            UiStyle.Check(check, Theme.FormBack);
             return check;
         }
 
@@ -585,7 +597,7 @@ namespace AsysMic
             Button button = new Button();
             button.Text = text;
             button.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular);
-            button.UseVisualStyleBackColor = true;
+            UiStyle.Button(button);
             return button;
         }
 
