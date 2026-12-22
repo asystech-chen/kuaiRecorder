@@ -2,8 +2,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
-if [ ! -f build/AsysMic.exe ]; then
-    echo "build/AsysMic.exe 不存在，请先运行 ./build.sh" >&2
+if [ ! -f build/asysmic.exe ]; then
+    echo "build/asysmic.exe 不存在，请先运行 ./build.sh" >&2
     exit 1
 fi
 if ! command -v makensis >/dev/null 2>&1; then

@@ -11,4 +11,4 @@ echo "== 构建 Windows exe =="
 "$DOTNET" build AsysMic.csproj -c Release -o build
 
 echo
-ls -lh build/AsysMic.exe
+ls -lh build/asysmic.exe

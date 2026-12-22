@@ -23,7 +23,7 @@
 ./build.sh
 ```
 
-产物在 `build/`：`AsysMic.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET。
+产物在 `build/`：`asysmic.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET。
 需要 .NET SDK（可用 `~/.dotnet/dotnet`，脚本会优先用它）。
 
 ## 目录
