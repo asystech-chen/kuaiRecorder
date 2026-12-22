@@ -42,3 +42,5 @@
 
 - NAudio 2.2.1（MIT）
 - SpeexDSP 1.2.1（BSD-3-Clause）：`lib/speexdsp.dll` 取自 tryAGI.SpeexDspSharp 1.0.0 NuGet 包的 win-x64 原生运行时
+
+© 2026 ASYS科技 版权所有

@@ -248,6 +248,14 @@ namespace AsysMic
             _saveButton.Click += OnSaveClick;
             Controls.Add(_saveButton);
 
+            Label copyright = new Label();
+            copyright.Text = "© 2026 ASYS科技 版权所有";
+            copyright.AutoSize = true;
+            copyright.ForeColor = SystemColors.GrayText;
+            copyright.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
+            copyright.Location = new Point(LabelX, 642);
+            Controls.Add(copyright);
+
             AcceptButton = _saveButton;
             CancelButton = _cancelButton;
         }
