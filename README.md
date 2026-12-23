@@ -20,11 +20,20 @@
 
 ## 构建
 
+首次克隆需带子模块（公共代码在 `third_party/asys-common`）：
+
 ```bash
-./build.sh
+git clone --recursive <仓库地址>
+# 已克隆但未初始化子模块时：
+git submodule update --init --recursive
 ```
 
-产物在 `build/`：`asysmic.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET。
+```bash
+./build.sh             # 编译到 build/
+./package.sh --ffmpeg both   # 打便携 zip + NSIS 安装包（none / bundled / both）
+```
+
+产物在 `build/`：`asysmic.exe` + NAudio DLL + `speexdsp.dll`，约 1 MB 以内，目标机器不需要安装 .NET；安装包/便携包在 `dist/`。
 需要 .NET SDK（可用 `~/.dotnet/dotnet`，脚本会优先用它）。
 
 ## 目录

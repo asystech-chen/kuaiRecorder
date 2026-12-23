@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 Push-Location $PSScriptRoot
 try {
-    & (Join-Path $PSScriptRoot "..\asys-common\scripts\package-winforms.ps1") -AppKey asysmic -Project AsysMic.csproj -Nsi installer.nsi -Ffmpeg $Ffmpeg -SkipBuild:$SkipBuild
+    & (Join-Path $PSScriptRoot "third_party\asys-common\scripts\package-winforms.ps1") -AppKey asysmic -Project AsysMic.csproj -Nsi installer.nsi -Ffmpeg $Ffmpeg -SkipBuild:$SkipBuild
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 finally { Pop-Location }
