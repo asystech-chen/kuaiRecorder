@@ -44,6 +44,8 @@
     <Compile Include="../asys-common/dotnet/UI/DpiHelper.cs" Link="Common/DpiHelper.cs" />
     <Compile Include="../asys-common/dotnet/UI/Theme.cs" Link="Common/Theme.cs" />
     <Compile Include="../asys-common/dotnet/UI/UiStyle.cs" Link="Common/UiStyle.cs" />
+    <Compile Include="../asys-common/dotnet/FFmpeg/FfmpegLocator.cs" Link="Common/FfmpegLocator.cs" />
+    <Compile Include="../asys-common/dotnet/FFmpeg/FfmpegDownloader.cs" Link="Common/FfmpegDownloader.cs" />
   </ItemGroup>
 
   <ItemGroup>

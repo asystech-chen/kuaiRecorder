@@ -10,6 +10,7 @@ namespace AsysMic
         private static void Main(string[] args)
         {
             Loc.Init(AppSettings.Load().Language);
+            AsysCommon.FFmpeg.FfmpegDownloader.Translate = Loc.T;
             DpiHelper.Enable();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

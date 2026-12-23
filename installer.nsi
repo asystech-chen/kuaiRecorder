@@ -4,10 +4,17 @@ Unicode true
 
 !define APPNAME "ASYSmic"
 !define APPVER "0.1.0"
+
+!ifndef OUTFILE
+  !define OUTFILE "dist/asysmic-${APPVER}-setup.exe"
+!endif
+!ifndef BUNDLE_FFMPEG
+  !define BUNDLE_FFMPEG 0
+!endif
 !define PUBLISHER "ASYS科技"
 
 Name "${APPNAME}"
-OutFile "dist/asysmic-${APPVER}-setup.exe"
+OutFile "${OUTFILE}"
 InstallDir "$LOCALAPPDATA\Programs\asysmic"
 InstallDirRegKey HKCU "Software\asysmic" "InstallDir"
 RequestExecutionLevel user
@@ -50,6 +57,11 @@ Section "$(SEC_MAIN)" SEC_MAIN
   SetOutPath "$INSTDIR"
   File "build\asysmic.exe"
   File "build\*.dll"
+  !if ${BUNDLE_FFMPEG} == 1
+    SetOutPath "$INSTDIR\ffmpeg"
+    File "build\ffmpeg\*.*"
+    SetOutPath "$INSTDIR"
+  !endif
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
   WriteRegStr HKCU "Software\asysmic" "InstallDir" "$INSTDIR"
