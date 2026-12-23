@@ -41,7 +41,7 @@ namespace AsysMic
                     catch
                     {
                         throw new InvalidOperationException(
-                            "FFmpeg 转码失败：" + ffmpegError.Message, ffmpegError);
+                            Loc.T("FFmpeg 转码失败：") + ffmpegError.Message, ffmpegError);
                     }
                 }
             }
@@ -101,12 +101,12 @@ namespace AsysMic
                     catch
                     {
                     }
-                    throw new InvalidOperationException("FFmpeg 转码超时");
+                    throw new InvalidOperationException(Loc.T("FFmpeg 转码超时"));
                 }
                 if (p.ExitCode != 0 || !File.Exists(outputPath))
                 {
                     throw new InvalidOperationException(
-                        "FFmpeg 退出码 " + p.ExitCode + "：" + err.Trim());
+                        Loc.F(Loc.T("FFmpeg 退出码 {0}：{1}"), p.ExitCode, err.Trim()));
                 }
             }
         }

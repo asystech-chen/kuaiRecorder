@@ -34,7 +34,7 @@ namespace AsysMic
         {
             new FfmpegSource
             {
-                Name = "npmmirror（国内）",
+                Name = Loc.T("npmmirror（国内）"),
                 Url = "https://registry.npmmirror.com/-/binary/ffmpeg-builds/v8.1.4/ffmpeg-8.1.4-win32-x64-lgpl-shared.tar.xz",
                 Sha256 = "bb9e3cd62dcc8abe5a8f455fc4880dd099f911554ebc6131888da34829ca9825",
                 ArchiveKind = "tarxz",
@@ -88,7 +88,7 @@ namespace AsysMic
                     {
                         if (source.ArchiveKind == "tarxz" && FindTarExe() == null)
                         {
-                            throw new NotSupportedException("系统没有 tar.exe，跳过 tar.xz 源");
+                            throw new NotSupportedException(Loc.T("系统没有 tar.exe，跳过 tar.xz 源"));
                         }
 
                         string expectedHash = source.Sha256;
@@ -98,7 +98,7 @@ namespace AsysMic
                         }
                         if (string.IsNullOrEmpty(expectedHash))
                         {
-                            throw new InvalidOperationException("无法获取校验值");
+                            throw new InvalidOperationException(Loc.T("无法获取校验值"));
                         }
 
                         await DownloadFileAsync(source, archive, progress, cancellationToken);
@@ -106,7 +106,7 @@ namespace AsysMic
                         if (!string.Equals(actual, expectedHash, StringComparison.OrdinalIgnoreCase))
                         {
                             throw new InvalidOperationException(
-                                "SHA-256 不匹配（期望 " + expectedHash + "，实际 " + actual + "）");
+                                Loc.F(Loc.T("SHA-256 不匹配（期望 {0}，实际 {1}）"), expectedHash, actual));
                         }
 
                         Directory.CreateDirectory(extractDir);
@@ -137,7 +137,7 @@ namespace AsysMic
             }
 
             throw new InvalidOperationException(
-                "所有下载源都失败了：\r\n" + errors, last);
+                Loc.T("所有下载源都失败了：\r\n") + errors, last);
         }
 
         private static async Task<string> FetchExpectedHashWithTimeoutAsync(FfmpegSource source, CancellationToken ct)
@@ -252,7 +252,7 @@ namespace AsysMic
             string tar = FindTarExe();
             if (tar == null)
             {
-                throw new NotSupportedException("系统没有可用的 tar.exe，无法解压 tar.xz（需要 Windows 10 1803 及以上）");
+                throw new NotSupportedException(Loc.T("系统没有可用的 tar.exe，无法解压 tar.xz（需要 Windows 10 1803 及以上）"));
             }
 
             ProcessStartInfo psi = new ProcessStartInfo();
@@ -268,7 +268,7 @@ namespace AsysMic
                 p.WaitForExit(120000);
                 if (p.ExitCode != 0)
                 {
-                    throw new InvalidOperationException("tar 解压失败：" + err.Trim());
+                    throw new InvalidOperationException(Loc.T("tar 解压失败：") + err.Trim());
                 }
             }
         }
@@ -313,7 +313,7 @@ namespace AsysMic
             string[] ffmpegs = Directory.GetFiles(extractDir, "ffmpeg.exe", SearchOption.AllDirectories);
             if (ffmpegs.Length == 0)
             {
-                throw new InvalidOperationException("压缩包里没找到 ffmpeg.exe");
+                throw new InvalidOperationException(Loc.T("压缩包里没找到 ffmpeg.exe"));
             }
 
             string binDir = Path.GetDirectoryName(ffmpegs[0]);
@@ -357,7 +357,7 @@ namespace AsysMic
             string result = Path.Combine(installDir, "ffmpeg.exe");
             if (!File.Exists(result))
             {
-                throw new InvalidOperationException("安装 ffmpeg.exe 失败");
+                throw new InvalidOperationException(Loc.T("安装 ffmpeg.exe 失败"));
             }
             return result;
         }

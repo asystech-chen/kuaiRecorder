@@ -29,7 +29,7 @@ namespace AsysMic
             _state = speex_preprocess_state_init(frameSize, sampleRate);
             if (_state == IntPtr.Zero)
             {
-                throw new InvalidOperationException("speexdsp 初始化失败");
+                throw new InvalidOperationException(Loc.T("speexdsp 初始化失败"));
             }
             int enabled = 1;
             speex_preprocess_ctl(_state, SpeexPreprocessSetDenoise, ref enabled);
@@ -79,7 +79,7 @@ namespace AsysMic
             }
             if (source.WaveFormat.Channels != 1)
             {
-                throw new ArgumentException("降噪只支持单声道输入", "source");
+                throw new ArgumentException(Loc.T("降噪只支持单声道输入"), "source");
             }
             _source = source;
             _frameSize = Math.Max(1, source.WaveFormat.SampleRate / 50);

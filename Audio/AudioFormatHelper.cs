@@ -43,7 +43,7 @@ namespace AsysMic
                     extensible.SampleRate, extensible.BitsPerSample, extensible.Channels);
             }
 
-            throw new NotSupportedException("不支持的音频子格式：" + extensible.SubFormat);
+            throw new NotSupportedException(Loc.T("不支持的音频子格式：") + extensible.SubFormat);
         }
     }
 }

@@ -9,6 +9,7 @@ namespace AsysMic
         [STAThread]
         private static void Main(string[] args)
         {
+            Loc.Init(AppSettings.Load().Language);
             DpiHelper.Enable();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -20,14 +21,14 @@ namespace AsysMic
             AppDomain.CurrentDomain.UnhandledException += delegate(object sender, UnhandledExceptionEventArgs e)
             {
                 Exception error = e.ExceptionObject as Exception;
-                ShowFatal(error ?? new Exception("未知错误"));
+                ShowFatal(error ?? new Exception(Loc.T("未知错误")));
             };
             Application.Run(new MainForm());
         }
 
         private static void ShowFatal(Exception error)
         {
-            MessageBox.Show("程序出现异常：\r\n" + error.Message, "ASYSmic",
+            MessageBox.Show(Loc.T("程序出现异常：\r\n") + error.Message, "ASYSmic",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

@@ -12,7 +12,7 @@ namespace AsysMic
 
         public string DisplayName
         {
-            get { return IsDefault ? RawName + "（默认）" : RawName; }
+            get { return IsDefault ? RawName + Loc.T("（默认）") : RawName; }
         }
 
         public override string ToString()
@@ -112,8 +112,8 @@ namespace AsysMic
             catch (Exception ex)
             {
                 string message = flow == DataFlow.Capture
-                    ? "没有找到可用的麦克风设备"
-                    : "没有找到可用的系统声音输出设备";
+                    ? Loc.T("没有找到可用的麦克风设备")
+                    : Loc.T("没有找到可用的系统声音输出设备");
                 throw new InvalidOperationException(message, ex);
             }
         }

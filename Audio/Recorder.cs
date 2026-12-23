@@ -133,23 +133,23 @@ namespace AsysMic
         {
             if (!_previewRunning)
             {
-                throw new InvalidOperationException("音频会话未启动");
+                throw new InvalidOperationException(Loc.T("音频会话未启动"));
             }
             if (_recording)
             {
-                throw new InvalidOperationException("已经在录音");
+                throw new InvalidOperationException(Loc.T("已经在录音"));
             }
             if (!_settings.RecordMicrophone && !_settings.RecordSystemAudio)
             {
-                throw new InvalidOperationException("未启用麦克风或系统声音录制");
+                throw new InvalidOperationException(Loc.T("未启用麦克风或系统声音录制"));
             }
             if (_settings.RecordMicrophone && !_micAvailable)
             {
-                throw new InvalidOperationException("麦克风不可用");
+                throw new InvalidOperationException(Loc.T("麦克风不可用"));
             }
             if (_settings.RecordSystemAudio && !_sysAvailable)
             {
-                throw new InvalidOperationException("系统声音输出设备不可用");
+                throw new InvalidOperationException(Loc.T("系统声音输出设备不可用"));
             }
 
             string outputPath = MakeOutputPath();
@@ -495,7 +495,7 @@ namespace AsysMic
                 catch (Exception ex)
                 {
                     _noise = null;
-                    LastWarning = "降噪模块不可用（" + ex.Message + "），本次未启用降噪。";
+                    LastWarning = Loc.F(Loc.T("降噪模块不可用（{0}），本次未启用降噪。"), ex.Message);
                 }
                 if (_channels == 2)
                 {

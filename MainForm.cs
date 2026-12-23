@@ -119,7 +119,7 @@ namespace AsysMic
             _toolTip = new ToolTip();
 
             Label deviceLabel = new Label();
-            deviceLabel.Text = "设备";
+            deviceLabel.Text = Loc.T("设备");
             deviceLabel.AutoSize = true;
             deviceLabel.ForeColor = Theme.TextColor;
             deviceLabel.Location = new Point(16, 18);
@@ -130,8 +130,8 @@ namespace AsysMic
             _deviceCombo.FlatStyle = FlatStyle.System;
             _deviceCombo.IntegralHeight = false;
             _deviceCombo.DropDownHeight = 240;
-            _deviceCombo.Location = new Point(56, 14);
-            _deviceCombo.Size = new Size(290, 25);
+            _deviceCombo.Location = new Point(72, 14);
+            _deviceCombo.Size = new Size(274, 25);
             _deviceCombo.SelectedIndexChanged += OnDeviceChanged;
             Controls.Add(_deviceCombo);
 
@@ -142,7 +142,7 @@ namespace AsysMic
             _openFolderButton.Size = new Size(40, 30);
             _openFolderButton.Click += OnOpenFolderClick;
             Controls.Add(_openFolderButton);
-            _toolTip.SetToolTip(_openFolderButton, "打开录音保存目录");
+            _toolTip.SetToolTip(_openFolderButton, Loc.T("打开录音保存目录"));
 
             _settingsButton = new IconButton();
             _settingsButton.Kind = IconKind.Settings;
@@ -151,7 +151,7 @@ namespace AsysMic
             _settingsButton.Size = new Size(40, 30);
             _settingsButton.Click += OnSettingsClick;
             Controls.Add(_settingsButton);
-            _toolTip.SetToolTip(_settingsButton, "设置");
+            _toolTip.SetToolTip(_settingsButton, Loc.T("设置"));
 
             _wavePanel = new Panel();
             _wavePanel.BorderStyle = BorderStyle.FixedSingle;
@@ -172,13 +172,13 @@ namespace AsysMic
             _meterPanel.Size = new Size(428, 52);
             Controls.Add(_meterPanel);
 
-            _micLabel = MakeMeterLabel("麦克风");
+            _micLabel = MakeMeterLabel(Loc.T("麦克风"));
             _micLabel.Location = new Point(8, 3);
             _meterPanel.Controls.Add(_micLabel);
 
             _micMeter = MakeMeterBar();
-            _micMeter.Location = new Point(82, 5);
-            _micMeter.Size = new Size(286, 14);
+            _micMeter.Location = new Point(104, 5);
+            _micMeter.Size = new Size(264, 14);
             _meterPanel.Controls.Add(_micMeter);
 
             _micDbLabel = MakeMeterValueLabel();
@@ -186,13 +186,13 @@ namespace AsysMic
             _micDbLabel.Text = "—";
             _meterPanel.Controls.Add(_micDbLabel);
 
-            _sysLabel = MakeMeterLabel("系统声音");
+            _sysLabel = MakeMeterLabel(Loc.T("系统声音"));
             _sysLabel.Location = new Point(8, 27);
             _meterPanel.Controls.Add(_sysLabel);
 
             _sysMeter = MakeMeterBar();
-            _sysMeter.Location = new Point(82, 29);
-            _sysMeter.Size = new Size(286, 14);
+            _sysMeter.Location = new Point(104, 29);
+            _sysMeter.Size = new Size(264, 14);
             _meterPanel.Controls.Add(_sysMeter);
 
             _sysDbLabel = MakeMeterValueLabel();
@@ -236,7 +236,7 @@ namespace AsysMic
             Controls.Add(_rerecordButton);
 
             _volumeLabel = new Label();
-            _volumeLabel.Text = "音量";
+            _volumeLabel.Text = Loc.T("音量");
             _volumeLabel.AutoSize = true;
             _volumeLabel.ForeColor = Theme.TextColor;
             _volumeLabel.Location = new Point(16, 306);
@@ -250,8 +250,8 @@ namespace AsysMic
             _volumeBar.LargeChange = 20;
             _volumeBar.TickStyle = TickStyle.None;
             _volumeBar.AutoSize = false;
-            _volumeBar.Location = new Point(56, 300);
-            _volumeBar.Size = new Size(330, 26);
+            _volumeBar.Location = new Point(68, 300);
+            _volumeBar.Size = new Size(318, 26);
             _volumeBar.Value = Math.Max(0, Math.Min(200, _settings.InputVolume));
             _volumeBar.Scroll += OnVolumeChanged;
             _volumeBar.MouseUp += OnVolumeCommitted;
@@ -282,7 +282,7 @@ namespace AsysMic
             _playButton.Size = new Size(40, 40);
             _playButton.Click += OnPlayClick;
             _playPanel.Controls.Add(_playButton);
-            _toolTip.SetToolTip(_playButton, "播放上一次录音");
+            _toolTip.SetToolTip(_playButton, Loc.T("播放上一次录音"));
 
             _lastFileLabel = new Label();
             _lastFileLabel.AutoSize = false;
@@ -291,7 +291,7 @@ namespace AsysMic
             _lastFileLabel.Location = new Point(58, 12);
             _lastFileLabel.Size = new Size(356, 20);
             _lastFileLabel.ForeColor = Theme.TextColor;
-            _lastFileLabel.Text = "还没有录音";
+            _lastFileLabel.Text = Loc.T("还没有录音");
             _playPanel.Controls.Add(_lastFileLabel);
 
             _trackBar = new TrackBar();
@@ -336,7 +336,7 @@ namespace AsysMic
             Label label = new Label();
             label.Text = text;
             label.AutoSize = false;
-            label.Size = new Size(70, 18);
+            label.Size = new Size(96, 18);
             label.TextAlign = ContentAlignment.MiddleLeft;
             label.Font = new Font("Microsoft YaHei UI", 8.5F, FontStyle.Regular);
             label.ForeColor = Theme.TextColor;
@@ -505,17 +505,17 @@ namespace AsysMic
             _recordButton.Kind = active ? IconKind.Stop : IconKind.Record;
             _recordButton.Enabled = !saving && (active || anySource);
             _toolTip.SetToolTip(_recordButton,
-                saving ? "正在保存…"
+                saving ? Loc.T("正在保存…")
                     : (!active && !anySource
-                        ? "请先在设置中开启麦克风或系统声音录制"
-                        : (active ? "结束录音" : "开始录音")));
+                        ? Loc.T("请先在设置中开启麦克风或系统声音录制")
+                        : (active ? Loc.T("结束录音") : Loc.T("开始录音"))));
 
             _pauseButton.Kind = paused ? IconKind.Play : IconKind.Pause;
             _pauseButton.Enabled = active;
-            _toolTip.SetToolTip(_pauseButton, paused ? "继续录音" : "暂停录音");
+            _toolTip.SetToolTip(_pauseButton, paused ? Loc.T("继续录音") : Loc.T("暂停录音"));
 
             _rerecordButton.Enabled = active;
-            _toolTip.SetToolTip(_rerecordButton, "放弃本段并重新录制");
+            _toolTip.SetToolTip(_rerecordButton, Loc.T("放弃本段并重新录制"));
 
             _wave.SetBarColor(recording ? Theme.Accent : Theme.InputBorder);
 
@@ -525,7 +525,7 @@ namespace AsysMic
             if (!canPlay)
             {
                 _playButton.Kind = IconKind.Play;
-                _toolTip.SetToolTip(_playButton, "播放上一次录音");
+                _toolTip.SetToolTip(_playButton, Loc.T("播放上一次录音"));
             }
             LayoutMeters();
         }
@@ -536,7 +536,7 @@ namespace AsysMic
             if (!exists)
             {
                 _lastPath = "";
-                _lastFileLabel.Text = "还没有录音";
+                _lastFileLabel.Text = Loc.T("还没有录音");
                 _lastFileLabel.ForeColor = Theme.MutedText;
                 _playTimeLabel.Text = "00:00 / 00:00";
                 _updatingTrack = true;
@@ -630,7 +630,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法打开录音目录：\r\n" + ex.Message, "ASYSmic",
+                MessageBox.Show(this, Loc.T("无法打开录音目录：\r\n") + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -738,7 +738,7 @@ namespace AsysMic
             TimeSpan duration = _playback.Duration;
             TimeSpan position = _playback.Position;
             _playButton.Kind = _playback.IsPlaying ? IconKind.Pause : IconKind.Play;
-            _toolTip.SetToolTip(_playButton, _playback.IsPlaying ? "暂停播放" : "播放上一次录音");
+            _toolTip.SetToolTip(_playButton, _playback.IsPlaying ? Loc.T("暂停播放") : Loc.T("播放上一次录音"));
 
             if (_trackDragging)
             {
@@ -798,7 +798,7 @@ namespace AsysMic
             Recorder rec = _recorder;
             if (rec == null)
             {
-                MessageBox.Show(this, "无法开始录音：\r\n音频设备初始化失败。", "ASYSmic",
+                MessageBox.Show(this, Loc.T("无法开始录音：\r\n音频设备初始化失败。"), "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -820,7 +820,7 @@ namespace AsysMic
             {
                 _state = RecState.Idle;
                 ApplyState();
-                MessageBox.Show(this, "无法开始录音：\r\n" + ex.Message, "ASYSmic",
+                MessageBox.Show(this, Loc.T("无法开始录音：\r\n") + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -852,7 +852,7 @@ namespace AsysMic
                 return;
             }
             DialogResult answer = MessageBox.Show(this,
-                "放弃当前这段录音并重新录制？\r\n已录制的内容将被删除。",
+                Loc.T("放弃当前这段录音并重新录制？\r\n已录制的内容将被删除。"),
                 "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.None,
                 MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes)
@@ -905,7 +905,7 @@ namespace AsysMic
                 ApplyState();
                 if (recError != null)
                 {
-                    MessageBox.Show(this, "录音过程中出现错误：\r\n" + recError.Message, "ASYSmic",
+                    MessageBox.Show(this, Loc.T("录音过程中出现错误：\r\n") + recError.Message, "ASYSmic",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 return;
@@ -960,8 +960,8 @@ namespace AsysMic
                 {
                 }
                 MessageBox.Show(this,
-                    "转码失败，已保留 WAV 文件：\r\n" + fallback + "\r\n\r\n" +
-                    (convertError != null ? convertError.Message : "未知错误"),
+                    Loc.F(Loc.T("转码失败，已保留 WAV 文件：\r\n{0}\r\n\r\n{1}"), fallback,
+                        convertError != null ? convertError.Message : Loc.T("未知错误")),
                     "ASYSmic", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             _state = RecState.Idle;
@@ -1008,7 +1008,7 @@ namespace AsysMic
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "无法播放录音：\r\n" + ex.Message, "ASYSmic",
+                MessageBox.Show(this, Loc.T("无法播放录音：\r\n") + ex.Message, "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             UpdatePlaybackUi();
@@ -1105,8 +1105,8 @@ namespace AsysMic
             _settings.FfmpegPromptDismissed = true;
             TrySaveSettings();
             DialogResult answer = MessageBox.Show(this,
-                "当前系统没有可用的音频编码器（未找到 FFmpeg，Windows 自带的 Media Foundation 也不可用）。\r\n\r\n" +
-                "是否现在下载 FFmpeg（约 60MB）？也可在设置页手动指定 ffmpeg.exe 路径。",
+                Loc.T("当前系统没有可用的音频编码器（未找到 FFmpeg，Windows 自带的 Media Foundation 也不可用）。\r\n\r\n") +
+                Loc.T("是否现在下载 FFmpeg（约 60MB）？也可在设置页手动指定 ffmpeg.exe 路径。"),
                 "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer == DialogResult.Yes)
             {
@@ -1146,7 +1146,7 @@ namespace AsysMic
             if (_state == RecState.Saving)
             {
                 e.Cancel = true;
-                MessageBox.Show(this, "正在保存录音，请稍候。", "ASYSmic",
+                MessageBox.Show(this, Loc.T("正在保存录音，请稍候。"), "ASYSmic",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -1154,7 +1154,7 @@ namespace AsysMic
             if (_state == RecState.Recording || _state == RecState.Paused)
             {
                 DialogResult answer = MessageBox.Show(this,
-                    "正在录音，退出前将结束并保存当前录音。\r\n确定退出吗？",
+                    Loc.T("正在录音，退出前将结束并保存当前录音。\r\n确定退出吗？"),
                     "ASYSmic", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                     MessageBoxDefaultButton.Button2);
                 if (answer != DialogResult.Yes)

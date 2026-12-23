@@ -88,7 +88,7 @@ namespace AsysMic
             }
             if (files.Count == 0)
             {
-                throw new FileNotFoundException("找不到要播放的录音文件");
+                throw new FileNotFoundException(Loc.T("找不到要播放的录音文件"));
             }
 
             CloseSource();

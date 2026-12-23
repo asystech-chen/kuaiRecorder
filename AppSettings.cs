@@ -34,6 +34,7 @@ namespace AsysMic
         public string FfmpegPath = "";
         public bool FfmpegPromptDismissed = false;
         public string LastRecording = "";
+        public string Language = "auto"; // auto / zh-CN / zh-TW / en
 
         public static string SettingsDirectory
         {
@@ -113,6 +114,7 @@ namespace AsysMic
                         case "ffmpeg_path": s.FfmpegPath = value; break;
                         case "ffmpeg_prompt_dismissed": s.FfmpegPromptDismissed = ParseBool(value); break;
                         case "last_recording": s.LastRecording = value; break;
+                        case "language": s.Language = value; break;
                     }
                 }
             }
@@ -149,6 +151,7 @@ namespace AsysMic
             Append(sb, "ffmpeg_path", FfmpegPath);
             Append(sb, "ffmpeg_prompt_dismissed", FfmpegPromptDismissed ? "1" : "0");
             Append(sb, "last_recording", LastRecording);
+            Append(sb, "language", Language);
 
             string tmp = SettingsPath + ".tmp";
             File.WriteAllText(tmp, sb.ToString(), new UTF8Encoding(false));
@@ -218,6 +221,10 @@ namespace AsysMic
             if (string.IsNullOrWhiteSpace(OutputDirectory))
             {
                 OutputDirectory = CreateDefault().OutputDirectory;
+            }
+            if (Language != "zh-CN" && Language != "zh-TW" && Language != "en")
+            {
+                Language = "auto";
             }
         }
 
